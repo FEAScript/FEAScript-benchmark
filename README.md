@@ -1,4 +1,4 @@
-<img src="https://feascript.github.io/FEAScript-website/assets/feascript-solver.png" width="80" alt="FEAScript solver logo">
+<img src="https://feascript.github.io/FEAScript-website/assets/feascript-verification.png" width="80" alt="FEAScript verification logo">
 
 # FEAScript-benchmark
 
