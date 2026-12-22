@@ -11,8 +11,9 @@ This repository contains benchmarks for [FEAScript](https://feascript.com/), the
 | [heatConduction2DFin](heatConduction2DFin/) | Elmer, scikit-fem | 2D heat conduction in a fin with constant-temperature, symmetry and convection boundaries, on linear and quadratic quadrilateral meshes from 231 to 51,681 nodes |
 | [heatConduction2DFinGmsh](heatConduction2DFinGmsh/) | Elmer, scikit-fem | The same fin on unstructured Gmsh meshes, with linear and quadratic triangles and distorted quadrilaterals |
 | [creepingFlow2DLidDrivenCavity](creepingFlow2DLidDrivenCavity/) | Elmer, scikit-fem | Stokes (creeping) flow in the lid-driven unit cavity, with Taylor–Hood Q2–Q1 elements on meshes from 289 to 16,641 velocity nodes |
+| [heatConduction2DFinBatch](heatConduction2DFinBatch/) | FEAScript on 1 thread | Batch runs (`solveBatch`, FEAScript 0.5.0 and later): the fin solved for 8 convection coefficients on 1, 2, 4 and 8 threads, with the worker startup time |
 
-Each benchmark folder has a README with the problem, the setup, the results on each machine, FEAScript's speed-up by version and the steps to run it.
+Each benchmark folder has a README with the problem, the setup, the results on each machine, FEAScript's speed-up by version and the steps to run it. The batch runs benchmark has a simpler layout, with no other codes: `feascript/run_batch.mjs`, `benchmark.py`, `make_report.py` and `reports/<machine>/<version>/`.
 
 ## Layout
 
@@ -71,7 +72,7 @@ Two scripts rerun part of a report on the FEAScript-core commit it was measured 
 
 - **Same problem, same meshes:** the codes solve identical meshes, so their nodal results can be compared one to one
 - **Full precision:** every code writes its nodal results in double precision. Elmer writes binary VTU files, since its ASCII VTU files have 8 significant digits
-- **One core:** every timed process is pinned to one core, so neither code gains from multithreading
+- **One core:** every timed process is pinned to one core, so neither code gains from multithreading. The batch runs benchmark is the exception: it measures FEAScript on several threads, and records how busy the machine was
 - **Fresh processes:** each timing is the median of several fresh processes
 - **FEAScript as users load it:** the benchmarks load the built bundle `dist/feascript.esm.js` from a [FEAScript-core](https://github.com/FEAScript/FEAScript-core) checkout, by default the sibling folder `../FEAScript-core`
 - **Recorded setup:** each run writes a `meta.json` with the FEAScript version and commit, the versions of the other software, the machine and its memory, the operating system, and the date
