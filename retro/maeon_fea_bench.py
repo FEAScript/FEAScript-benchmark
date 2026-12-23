@@ -101,18 +101,28 @@ def run_fea(args, csv=None, warm=0):
     return r
 
 
+def size(fields):
+    """Mesh size of a case, to skip only cases larger than one that failed (the case lists are not
+    always in order of size: the fin lists 77x39 after 160x80)."""
+    if "nx" in fields:
+        return fields["nx"] * fields["ny"]
+    if "n" in fields:
+        return fields["n"] ** 2
+    return 1 / fields["h"] ** 2
+
+
 def main():
     path = os.path.join(OUT, "results.json")
     results = json.load(open(path)) if os.path.exists(path) else []
     done = {(r["case"], r["code"]) for r in results}
-    skip = set()
+    skip = {}  # (group, code) -> size of the case that failed or was too slow
     log(f"FEAScript {SUITE} benchmark, core {os.environ.get('FEASCRIPT_CORE')}, node {subprocess.run(['node', '-v'], capture_output=True, text=True).stdout.strip()}")
     for name, group, fields, codes in CASES:
         for cfg, args in codes.items():
             if (name, cfg) in done:
                 continue
             base = {"case": name, **fields, "code": cfg}
-            if (group, cfg) in skip:
+            if (group, cfg) in skip and size(fields) > skip[(group, cfg)]:
                 results.append({**base, "failed": "skipped (a smaller case failed or was too slow)"})
                 log(f"{name} {cfg}: skipped"); continue
             log(f"{name} {cfg}")
@@ -130,7 +140,7 @@ def main():
             except RuntimeError as e:
                 why = str(e)
                 results.append({**base, "failed": why})
-                skip.add((group, cfg))
+                skip[(group, cfg)] = min(size(fields), skip.get((group, cfg), size(fields)))
                 log(f"  {why}")
                 json.dump(results, open(path, "w"), indent=1); continue
             rec = {**base, "nodes": first.get("nodes"),
@@ -142,7 +152,7 @@ def main():
                    "warmWall": statistics.median(first["warm"]) if first["warm"] else None,
                    "nruns": len(runs)}
             if first["coldWall"] > SKIP_AFTER:
-                skip.add((group, cfg))
+                skip[(group, cfg)] = min(size(fields), skip.get((group, cfg), size(fields)))
             results.append(rec)
             log(f"  wall {rec['wall']:.3f} s, linsolve {rec['linsolve']:.3f} s, peak {rec['peakMemoryMB']:.0f} MB")
             json.dump(results, open(path, "w"), indent=1)
