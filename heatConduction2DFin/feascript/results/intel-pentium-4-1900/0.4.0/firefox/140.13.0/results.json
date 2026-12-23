@@ -1,0 +1,96 @@
+[
+ {
+  "case": "linear-20x10",
+  "code": "FEAScript frontal",
+  "group": "FEAScript frontal, linear quads",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 231,
+  "solve": 1.7170600000000014,
+  "process": 54.706843462000506,
+  "warmWall": 0.4790999999999985,
+  "nruns": 5,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "linear-20x10",
+  "code": "FEAScript sparse LU",
+  "group": "FEAScript sparse LU, linear quads",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 231,
+  "solve": 5.128599999999999,
+  "process": 58.83563860100003,
+  "warmWall": 0.690199999999997,
+  "nruns": 5,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "linear-80x40",
+  "code": "FEAScript frontal",
+  "group": "FEAScript frontal, linear quads",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 3321,
+  "solve": 15.094759999999999,
+  "process": 69.88905432699994,
+  "warmWall": 13.832380000000004,
+  "nruns": 5,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "linear-80x40",
+  "code": "FEAScript sparse LU",
+  "group": "FEAScript sparse LU, linear quads",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 3321,
+  "solve": 19.2851,
+  "process": 73.28646768599992,
+  "warmWall": 10.697839999999996,
+  "nruns": 5,
+  "maxDiffVsNode": 8.526512829121202e-14
+ },
+ {
+  "case": "linear-160x80",
+  "code": "FEAScript frontal",
+  "group": "FEAScript frontal, linear quads",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 13041,
+  "solve": 186.08012,
+  "process": 238.82951517699985,
+  "warmWall": 190.56698,
+  "nruns": 1,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "linear-160x80",
+  "code": "FEAScript sparse LU",
+  "group": "FEAScript sparse LU, linear quads",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 13041,
+  "solve": 104.19944,
+  "process": 159.42470647400023,
+  "warmWall": 106.29988,
+  "nruns": 1,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "linear-320x160",
+  "code": "FEAScript frontal",
+  "group": "FEAScript frontal, linear quads",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "failed": "timeout after 600 s"
+ },
+ {
+  "case": "linear-320x160",
+  "code": "FEAScript sparse LU",
+  "group": "FEAScript sparse LU, linear quads",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "failed": "timeout after 600 s"
+ }
+]

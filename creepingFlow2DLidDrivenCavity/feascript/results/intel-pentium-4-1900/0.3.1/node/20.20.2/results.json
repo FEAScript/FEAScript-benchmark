@@ -1,0 +1,51 @@
+[
+ {
+  "case": "8x8",
+  "n": 8,
+  "code": "FEAScript sparse LU",
+  "nodes": 289,
+  "wall": 3.010020268,
+  "solve": 3.010020268,
+  "process": 3.8594150930002797,
+  "peakMemoryMB": 52.904296875,
+  "linsolve": 2.6271861359999997,
+  "warmWall": 3.3212131709999992,
+  "nruns": 5,
+  "runtime": "node"
+ },
+ {
+  "case": "16x16",
+  "n": 16,
+  "code": "FEAScript sparse LU",
+  "nodes": 1089,
+  "wall": 15.371791106,
+  "solve": 15.371791106,
+  "process": 16.72168753099868,
+  "peakMemoryMB": 76.205078125,
+  "linsolve": 14.860461035,
+  "warmWall": 33.748686212,
+  "nruns": 5,
+  "runtime": "node"
+ },
+ {
+  "case": "24x24",
+  "n": 24,
+  "code": "FEAScript sparse LU",
+  "nodes": 2401,
+  "wall": 39.451145602,
+  "solve": 39.451145602,
+  "process": 40.35228164,
+  "peakMemoryMB": 106.4609375,
+  "linsolve": 38.812214956,
+  "warmWall": 132.267445987,
+  "nruns": 1,
+  "runtime": "node"
+ },
+ {
+  "case": "32x32",
+  "n": 32,
+  "code": "FEAScript sparse LU",
+  "failed": "timeout (> 600 s)",
+  "runtime": "node"
+ }
+]

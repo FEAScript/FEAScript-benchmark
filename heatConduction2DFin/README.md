@@ -24,6 +24,10 @@ The report of each run is in `reports/<machine>/<FEAScript version>/`. The resul
 | Intel N100 | 0.2.0 | [reports/intel-n100/0.2.0/](reports/intel-n100/0.2.0/) |
 | Intel N100 | 0.3.1 | [reports/intel-n100/0.3.1/](reports/intel-n100/0.3.1/) |
 | Intel N100 | 0.4.0 | [reports/intel-n100/0.4.0/](reports/intel-n100/0.4.0/) |
+| Intel Pentium 4 1.9 GHz (2001, retro) | 0.3.1 | [reports/intel-pentium-4-1900/0.3.1/](reports/intel-pentium-4-1900/0.3.1/) |
+| Intel Pentium 4 1.9 GHz (2001, retro) | 0.4.0 | [reports/intel-pentium-4-1900/0.4.0/](reports/intel-pentium-4-1900/0.4.0/) |
+
+maeon, the Pentium 4 from 2001, is a [retro PC](../retro/README.md), run to see how far back FEAScript works. Its times are not a guide to current hardware, and nobody should run simulations on it today.
 
 FEAScript's speed-up on the 160×80 linear mesh by version, with the assembly and solve time of each run, on the AMD Ryzen 5 9600X:
 

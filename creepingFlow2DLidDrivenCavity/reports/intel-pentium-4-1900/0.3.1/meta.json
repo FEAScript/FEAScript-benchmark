@@ -1,0 +1,23 @@
+{
+ "feascriptVersion": "0.3.1",
+ "feascriptPackageVersion": "0.3.1",
+ "feascriptSource": "npm feascript@0.3.1",
+ "feascriptCommit": null,
+ "feascriptReleaseDate": null,
+ "node": "v20.20.2 (unofficial 32-bit x86 build)",
+ "firefox": null,
+ "machine": "intel-pentium-4-1900",
+ "cpu": "Intel(R) Pentium(R) 4 CPU 1.90GHz",
+ "ramGB": 0.97,
+ "distribution": "antiX 26 (386-full)",
+ "os": "Linux 5.10.240-antix.1-486-smp i686",
+ "date": "2026-12-24",
+ "feascriptEntry": "dist/feascript.esm.js",
+ "pinning": "one core (the machine has one)",
+ "reps": 5,
+ "warm": 3,
+ "timeoutS": 600,
+ "swapGuardMB": 150,
+ "otherCodes": "none (Elmer and scikit-fem were not run on this machine)",
+ "retro": "A 2001 PC, run to see how far back FEAScript works. Not a guide to the speed of current hardware."
+}

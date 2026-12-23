@@ -1,0 +1,139 @@
+[
+ {
+  "case": "tri-quadratic-h0.1",
+  "code": "FEAScript frontal",
+  "group": "FEAScript frontal, quadratic triangles",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 3857,
+  "solve": 15.089380000000004,
+  "process": 72.33674167299978,
+  "warmWall": 13.879179999999993,
+  "nruns": 5,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "tri-quadratic-h0.1",
+  "code": "FEAScript sparse LU",
+  "group": "FEAScript sparse LU, quadratic triangles",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 3857,
+  "solve": 20.6934,
+  "process": 74.84275598500062,
+  "warmWall": 19.868040000000008,
+  "nruns": 1,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "tri-quadratic-h0.05",
+  "code": "FEAScript frontal",
+  "group": "FEAScript frontal, quadratic triangles",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 15029,
+  "solve": 157.23496,
+  "process": 218.7742799459993,
+  "warmWall": 138.97266000000002,
+  "nruns": 1,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "tri-quadratic-h0.05",
+  "code": "FEAScript sparse LU",
+  "group": "FEAScript sparse LU, quadratic triangles",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 15029,
+  "solve": 119.57194,
+  "process": 191.26800526900115,
+  "warmWall": 165.7864,
+  "nruns": 1,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "tri-quadratic-h0.025",
+  "code": "FEAScript frontal",
+  "group": "FEAScript frontal, quadratic triangles",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "failed": "timeout after 600 s"
+ },
+ {
+  "case": "tri-quadratic-h0.025",
+  "code": "FEAScript sparse LU",
+  "group": "FEAScript sparse LU, quadratic triangles",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "failed": "timeout after 600 s"
+ },
+ {
+  "case": "quad-quadratic-h0.2",
+  "code": "FEAScript frontal",
+  "group": "FEAScript frontal, quadratic quadrilaterals",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 5953,
+  "solve": 24.381479999999996,
+  "process": 83.57433862899961,
+  "warmWall": 35.987300000000005,
+  "nruns": 1,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "quad-quadratic-h0.2",
+  "code": "FEAScript sparse LU",
+  "group": "FEAScript sparse LU, quadratic quadrilaterals",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 5953,
+  "solve": 25.73354,
+  "process": 81.72227111699976,
+  "warmWall": 21.42614,
+  "nruns": 1,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "quad-quadratic-h0.1",
+  "code": "FEAScript frontal",
+  "group": "FEAScript frontal, quadratic quadrilaterals",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "noRepeat": "timeout after 600 s",
+  "nodes": 22657,
+  "solve": 385.78957999999994,
+  "process": 443.45626911199906,
+  "warmWall": null,
+  "nruns": 1,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "quad-quadratic-h0.1",
+  "code": "FEAScript sparse LU",
+  "group": "FEAScript sparse LU, quadratic quadrilaterals",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "nodes": 22657,
+  "solve": 116.07822,
+  "process": 192.28554157599865,
+  "warmWall": 133.8218,
+  "nruns": 1,
+  "maxDiffVsNode": 0.0
+ },
+ {
+  "case": "quad-quadratic-h0.05",
+  "code": "FEAScript frontal",
+  "group": "FEAScript frontal, quadratic quadrilaterals",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "failed": "timeout after 600 s"
+ },
+ {
+  "case": "quad-quadratic-h0.05",
+  "code": "FEAScript sparse LU",
+  "group": "FEAScript sparse LU, quadratic quadrilaterals",
+  "runtime": "firefox",
+  "runtimeVersion": "140.13.0",
+  "failed": "timeout after 600 s"
+ }
+]

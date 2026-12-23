@@ -1,0 +1,66 @@
+[12:42:06] FEAScript gmsh benchmark, core /home/nikoscham/feascript/core-0.4.0, node v20.20.2
+[12:42:06] tri-linear-h0.2 FEAScript frontal
+[12:42:17]   wall 0.808 s, linsolve 0.636 s, peak 47 MB
+[12:42:17] tri-linear-h0.2 FEAScript sparse LU
+[12:42:30]   wall 1.447 s, linsolve 1.221 s, peak 52 MB
+[12:42:30] tri-linear-h0.1 FEAScript frontal
+[12:42:51]   wall 2.490 s, linsolve 2.151 s, peak 52 MB
+[12:42:51] tri-linear-h0.1 FEAScript sparse LU
+[12:43:14]   wall 2.674 s, linsolve 2.133 s, peak 51 MB
+[12:43:14] tri-linear-h0.05 FEAScript frontal
+[12:43:50]   wall 4.097 s, linsolve 3.635 s, peak 57 MB
+[12:43:50] tri-linear-h0.05 FEAScript sparse LU
+[12:44:34]   wall 4.742 s, linsolve 4.001 s, peak 63 MB
+[12:44:34] tri-linear-h0.025 FEAScript frontal
+[12:46:50]   wall 14.915 s, linsolve 13.347 s, peak 85 MB
+[12:46:50] tri-linear-h0.025 FEAScript sparse LU
+[12:48:58]   wall 13.656 s, linsolve 11.978 s, peak 80 MB
+[12:48:58] tri-quadratic-h0.2 FEAScript frontal
+[12:49:15]   wall 2.195 s, linsolve 2.050 s, peak 49 MB
+[12:49:15] tri-quadratic-h0.2 FEAScript sparse LU
+[12:49:38]   wall 2.735 s, linsolve 2.207 s, peak 53 MB
+[12:49:38] tri-quadratic-h0.1 FEAScript frontal
+[12:50:07]   wall 3.391 s, linsolve 2.914 s, peak 57 MB
+[12:50:07] tri-quadratic-h0.1 FEAScript sparse LU
+[12:50:51]   wall 4.834 s, linsolve 4.128 s, peak 59 MB
+[12:50:51] tri-quadratic-h0.05 FEAScript frontal
+[12:52:10]   wall 8.861 s, linsolve 8.234 s, peak 79 MB
+[12:52:10] tri-quadratic-h0.05 FEAScript sparse LU
+[12:54:28]   wall 15.717 s, linsolve 14.614 s, peak 92 MB
+[12:54:28] tri-quadratic-h0.025 FEAScript frontal
+[12:59:49]   wall 104.345 s, linsolve 102.283 s, peak 256 MB
+[12:59:49] tri-quadratic-h0.025 FEAScript sparse LU
+[13:04:38]   wall 92.804 s, linsolve 89.829 s, peak 210 MB
+[13:04:38] quad-linear-h0.4 FEAScript frontal
+[13:04:51]   wall 1.031 s, linsolve 0.908 s, peak 48 MB
+[13:04:51] quad-linear-h0.4 FEAScript sparse LU
+[13:05:07]   wall 1.741 s, linsolve 1.379 s, peak 50 MB
+[13:05:07] quad-linear-h0.2 FEAScript frontal
+[13:05:28]   wall 2.611 s, linsolve 2.390 s, peak 50 MB
+[13:05:28] quad-linear-h0.2 FEAScript sparse LU
+[13:05:54]   wall 3.156 s, linsolve 2.651 s, peak 55 MB
+[13:05:54] quad-linear-h0.1 FEAScript frontal
+[13:06:34]   wall 4.121 s, linsolve 3.663 s, peak 58 MB
+[13:06:34] quad-linear-h0.1 FEAScript sparse LU
+[13:07:23]   wall 5.375 s, linsolve 4.606 s, peak 63 MB
+[13:07:23] quad-linear-h0.05 FEAScript frontal
+[13:08:40]   wall 23.099 s, linsolve 21.721 s, peak 109 MB
+[13:08:40] quad-linear-h0.05 FEAScript sparse LU
+[13:10:58]   wall 14.958 s, linsolve 13.370 s, peak 84 MB
+[13:10:58] quad-quadratic-h0.4 FEAScript frontal
+[13:11:17]   wall 2.426 s, linsolve 2.271 s, peak 52 MB
+[13:11:17] quad-quadratic-h0.4 FEAScript sparse LU
+[13:11:42]   wall 3.048 s, linsolve 2.566 s, peak 53 MB
+[13:11:42] quad-quadratic-h0.2 FEAScript frontal
+[13:12:17]   wall 3.896 s, linsolve 3.505 s, peak 59 MB
+[13:12:17] quad-quadratic-h0.2 FEAScript sparse LU
+[13:13:05]   wall 5.522 s, linsolve 4.734 s, peak 67 MB
+[13:13:05] quad-quadratic-h0.1 FEAScript frontal
+[13:15:38]   wall 18.066 s, linsolve 17.449 s, peak 99 MB
+[13:15:38] quad-quadratic-h0.1 FEAScript sparse LU
+[13:18:02]   wall 15.638 s, linsolve 14.379 s, peak 102 MB
+[13:18:02] quad-quadratic-h0.05 FEAScript frontal
+[13:29:19]   wall 222.438 s, linsolve 220.498 s, peak 437 MB
+[13:29:19] quad-quadratic-h0.05 FEAScript sparse LU
+[13:33:02]   wall 70.844 s, linsolve 67.296 s, peak 246 MB
+[13:33:02] Done

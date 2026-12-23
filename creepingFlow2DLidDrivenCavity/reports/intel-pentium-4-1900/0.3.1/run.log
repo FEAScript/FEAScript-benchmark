@@ -1,0 +1,12 @@
+[17:22:56] FEAScript cavity benchmark, core /home/nikoscham/feascript/core-0.3.1, node v20.20.2
+[17:22:56] 8x8 FEAScript sparse LU
+[17:23:25]   wall 3.010 s, linsolve 2.627 s, peak 53 MB
+[17:23:25] 16x16 FEAScript sparse LU
+[17:26:31]   wall 15.372 s, linsolve 14.860 s, peak 76 MB
+[17:26:31] 24x24 FEAScript sparse LU
+[17:30:05]   wall 39.451 s, linsolve 38.812 s, peak 106 MB
+[17:30:05] 32x32 FEAScript sparse LU
+[17:42:39]   timeout (> 600 s)
+[17:42:39] 48x48 FEAScript sparse LU: skipped
+[17:42:39] 64x64 FEAScript sparse LU: skipped
+[17:42:39] Done

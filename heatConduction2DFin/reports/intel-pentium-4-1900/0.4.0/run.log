@@ -1,0 +1,70 @@
+[12:16:31] FEAScript fin benchmark, core /home/nikoscham/feascript/core-0.4.0, node v20.20.2
+[12:16:31] linear-20x10 FEAScript frontal
+[12:16:40]   wall 0.341 s, linsolve 0.272 s, peak 50 MB
+[12:16:40] linear-20x10 FEAScript sparse LU
+[12:16:53]   wall 1.422 s, linsolve 1.204 s, peak 48 MB
+[12:16:53] linear-20x10 FEAScript Jacobi
+[12:16:59]   wall 0.437 s, linsolve 0.224 s, peak 45 MB
+[12:16:59] linear-40x20 FEAScript frontal
+[12:17:16]   wall 1.836 s, linsolve 1.637 s, peak 49 MB
+[12:17:16] linear-40x20 FEAScript sparse LU
+[12:17:37]   wall 2.513 s, linsolve 2.020 s, peak 54 MB
+[12:17:37] linear-40x20 FEAScript Jacobi
+[12:17:50]   wall 1.305 s, linsolve 0.900 s, peak 47 MB
+[12:17:50] linear-80x40 FEAScript frontal
+[12:18:15]   wall 3.486 s, linsolve 3.086 s, peak 53 MB
+[12:18:15] linear-80x40 FEAScript sparse LU
+[12:18:52]   wall 4.173 s, linsolve 3.453 s, peak 60 MB
+[12:18:52] linear-80x40 FEAScript Jacobi
+[12:20:39]   wall 11.953 s, linsolve 11.219 s, peak 50 MB
+[12:20:39] linear-160x80 FEAScript frontal
+[12:21:48]   wall 7.511 s, linsolve 6.674 s, peak 71 MB
+[12:21:48] linear-160x80 FEAScript sparse LU
+[12:23:16]   wall 10.564 s, linsolve 9.481 s, peak 81 MB
+[12:23:16] linear-160x80 FEAScript Jacobi
+[12:24:09]   not converged
+[12:24:09] linear-320x160 FEAScript frontal
+[12:27:36]   wall 69.603 s, linsolve 67.498 s, peak 193 MB
+[12:27:36] linear-320x160 FEAScript sparse LU
+[12:29:52]   wall 41.008 s, linsolve 38.627 s, peak 165 MB
+[12:29:52] linear-320x160 FEAScript Jacobi: skipped
+[12:29:52] linear-77x39 FEAScript frontal
+[12:30:18]   wall 3.169 s, linsolve 2.768 s, peak 52 MB
+[12:30:18] linear-77x39 FEAScript sparse LU
+[12:30:52]   wall 3.994 s, linsolve 3.360 s, peak 58 MB
+[12:30:52] linear-77x39 FEAScript Jacobi: skipped
+[12:30:52] quadratic-10x5 FEAScript frontal
+[12:31:00]   wall 0.337 s, linsolve 0.271 s, peak 49 MB
+[12:31:00] quadratic-10x5 FEAScript sparse LU
+[12:31:14]   wall 1.544 s, linsolve 1.218 s, peak 51 MB
+[12:31:14] quadratic-10x5 FEAScript Jacobi
+[12:31:21]   wall 0.592 s, linsolve 0.311 s, peak 47 MB
+[12:31:21] quadratic-20x10 FEAScript frontal
+[12:31:37]   wall 1.832 s, linsolve 1.665 s, peak 49 MB
+[12:31:37] quadratic-20x10 FEAScript sparse LU
+[12:31:59]   wall 2.761 s, linsolve 2.253 s, peak 50 MB
+[12:31:59] quadratic-20x10 FEAScript Jacobi
+[12:32:18]   wall 2.096 s, linsolve 1.655 s, peak 47 MB
+[12:32:18] quadratic-40x20 FEAScript frontal
+[12:32:43]   wall 2.883 s, linsolve 2.635 s, peak 51 MB
+[12:32:43] quadratic-40x20 FEAScript sparse LU
+[12:33:21]   wall 4.259 s, linsolve 3.608 s, peak 59 MB
+[12:33:21] quadratic-40x20 FEAScript Jacobi
+[12:33:42]   not converged
+[12:33:42] quadratic-80x40 FEAScript frontal
+[12:34:55]   wall 7.076 s, linsolve 6.501 s, peak 66 MB
+[12:34:55] quadratic-80x40 FEAScript sparse LU
+[12:36:34]   wall 11.493 s, linsolve 10.418 s, peak 80 MB
+[12:36:34] quadratic-80x40 FEAScript Jacobi: skipped
+[12:36:34] quadratic-160x80 FEAScript frontal
+[12:39:10]   wall 51.666 s, linsolve 50.505 s, peak 198 MB
+[12:39:10] quadratic-160x80 FEAScript sparse LU
+[12:41:40]   wall 49.120 s, linsolve 46.874 s, peak 173 MB
+[12:41:40] quadratic-160x80 FEAScript Jacobi: skipped
+[12:41:40] Done
+[19:06:35] FEAScript fin benchmark, core /home/nikoscham/feascript/core-0.4.0, node v20.20.2
+[19:06:35] linear-77x39 FEAScript Jacobi
+[19:08:04]   wall 10.723 s, linsolve 10.029 s, peak 48 MB
+[19:08:04] quadratic-160x80 FEAScript Jacobi
+[19:12:54]   not converged
+[19:12:54] Done

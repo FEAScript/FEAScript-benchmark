@@ -22,6 +22,10 @@ The report of each run is in `reports/<machine>/<FEAScript version>/`. The resul
 | AMD Ryzen 5 9600X | 0.4.0 | [reports/amd-ryzen-5-9600x/0.4.0/](reports/amd-ryzen-5-9600x/0.4.0/) |
 | Intel N100 | 0.3.1 | [reports/intel-n100/0.3.1/](reports/intel-n100/0.3.1/) |
 | Intel N100 | 0.4.0 | [reports/intel-n100/0.4.0/](reports/intel-n100/0.4.0/) |
+| Intel Pentium 4 1.9 GHz (2001, retro) | 0.3.1 | [reports/intel-pentium-4-1900/0.3.1/](reports/intel-pentium-4-1900/0.3.1/) |
+| Intel Pentium 4 1.9 GHz (2001, retro) | 0.4.0 | [reports/intel-pentium-4-1900/0.4.0/](reports/intel-pentium-4-1900/0.4.0/) |
+
+maeon, the Pentium 4 from 2001, is a [retro PC](../retro/README.md), run to see how far back FEAScript works. Its times are not a guide to current hardware, and nobody should run simulations on it today.
 
 Each report has a README with the plots of that run, a table of all the numbers (`results_table.md`) and the details of the run (`meta.json`): the versions of all the software, the machine and the date. The 0.4.0 results were measured with the 0.4.0 release: commit `9819f38` on the AMD Ryzen 5 9600X, and commit `eabcf1a` on the Intel N100, which only adds a line to the README after the release.
 
