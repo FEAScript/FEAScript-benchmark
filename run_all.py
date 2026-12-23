@@ -17,7 +17,8 @@ Without FEASCRIPT_VERSION, the version comes from FEAScript-core/package.json. A
 import json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BENCHMARKS = ["heatConduction2DFin", "heatConduction2DFinGmsh", "creepingFlow2DLidDrivenCavity", "heatConduction2DFinBatch"]  # The last needs 0.5.0+
+BENCHMARKS = ["heatConduction2DFin", "heatConduction2DFinGmsh", "creepingFlow2DLidDrivenCavity", "heatConduction2DFinBatch",
+              "heatConduction2DFinThreads"]  # The last two need 0.5.0+
 HISTORY = ["heatConduction2DFin", "creepingFlow2DLidDrivenCavity"]  # Benchmarks with results from several versions
 
 core = os.path.abspath(os.environ.get("FEASCRIPT_CORE") or os.path.join(HERE, "..", "FEAScript-core"))

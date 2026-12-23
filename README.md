@@ -12,8 +12,9 @@ This repository contains benchmarks for [FEAScript](https://feascript.com/), the
 | [heatConduction2DFinGmsh](heatConduction2DFinGmsh/) | Elmer, scikit-fem | The same fin on unstructured Gmsh meshes, with linear and quadratic triangles and distorted quadrilaterals |
 | [creepingFlow2DLidDrivenCavity](creepingFlow2DLidDrivenCavity/) | Elmer, scikit-fem | Stokes (creeping) flow in the lid-driven unit cavity, with Taylor–Hood Q2–Q1 elements on meshes from 289 to 16,641 velocity nodes |
 | [heatConduction2DFinBatch](heatConduction2DFinBatch/) | FEAScript on 1 thread | Batch runs (`solveBatch`, FEAScript 0.5.0 and later): the fin solved for 8 convection coefficients on 1, 2, 4 and 8 threads, with the worker startup time |
+| [heatConduction2DFinThreads](heatConduction2DFinThreads/) | FEAScript on 1 thread | One solve on several threads (`solveAsync({ threads })`, FEAScript 0.5.0 and later): the fin on quadratic meshes from 5,151 to 321,201 nodes, with PCG on 1, 2, 4, 8, ... threads, and sparse LU against PCG on one thread |
 
-Each benchmark folder has a README with the problem, the setup, the results on each machine, FEAScript's speed-up by version and the steps to run it. The batch runs benchmark has a simpler layout, with no other codes: `feascript/run_batch.mjs`, `benchmark.py`, `make_report.py` and `reports/<machine>/<version>/`.
+Each benchmark folder has a README with the problem, the setup, the results on each machine, FEAScript's speed-up by version and the steps to run it. The batch runs and threads benchmarks have a simpler layout, with no other codes: a script in `feascript/`, `benchmark.py`, `make_report.py` and `reports/<machine>/<version>/`.
 
 ## Layout
 
