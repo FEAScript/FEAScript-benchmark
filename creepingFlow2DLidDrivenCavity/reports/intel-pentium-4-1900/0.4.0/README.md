@@ -14,7 +14,7 @@
 | System | antiX 26 (386-full), Linux 5.10, i686 |
 | Other codes | none: Elmer and scikit-fem were not run on this machine |
 | Repeats | median of 5 fresh processes, or 1 when a solve took over 20 s |
-| Run on | 2026-12-24 |
+| Run on | 2026-12-23 |
 
 All the numbers are in [results.json](results.json) and [browsers.json](browsers.json), and the run log in [run.log](run.log).
 
@@ -38,5 +38,5 @@ The N100 column is the same release on the Intel N100 report, for scale.
 
 - **Memory guard:** a run was stopped when it pushed more than 150 MB into swap, or after 600 s. After a failure, the larger cases of the same mesh type and code were skipped.
 - **Out of memory** means the 32-bit Node.js heap limit (about 700 MB by default here), not the machine's RAM.
-- **Firefox:** each run starts a fresh browser with an empty profile, which takes about 50 s on this machine. Solves were 4 to 25 times slower than in Node.js on the same machine, where on the N100 they are within about 2 times. Several Firefox processes do not fit well in 1 GB.
+- **Firefox:** each run starts a fresh browser with an empty profile, which takes about 50 s on this machine. Solves were 3 to 25 times slower than in Node.js on the same machine, where on the N100 they are within about 2 times. Several Firefox processes do not fit well in 1 GB.
 - The drivers for this machine are in [retro/](../../../../retro/), with the reasons for these choices.

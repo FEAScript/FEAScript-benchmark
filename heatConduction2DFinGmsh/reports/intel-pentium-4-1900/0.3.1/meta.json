@@ -11,7 +11,7 @@
  "ramGB": 0.97,
  "distribution": "antiX 26 (386-full)",
  "os": "Linux 5.10.240-antix.1-486-smp i686",
- "date": "2026-12-24",
+ "date": "2026-12-23",
  "feascriptEntry": "dist/feascript.esm.js",
  "pinning": "one core (the machine has one)",
  "reps": 5,

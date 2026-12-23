@@ -14,7 +14,7 @@
 | System | antiX 26 (386-full), Linux 5.10, i686 |
 | Other codes | none: Elmer and scikit-fem were not run on this machine |
 | Repeats | median of 5 fresh processes, or 1 when a solve took over 20 s |
-| Run on | 2026-12-24 |
+| Run on | 2026-12-23 |
 
 All the numbers are in [results.json](results.json) and [browsers.json](browsers.json), and the run log in [run.log](run.log).
 
@@ -44,6 +44,7 @@ The N100 column is the same release on the Intel N100 report, for scale.
 | linear-320x160 | Jacobi | — | skipped (a smaller case failed or was too slow) | — | — | — | not converged |
 | linear-77x39 | frontal | 3,120 | 3.169 | 2.768 | 52 | — | 0.460 |
 | linear-77x39 | sparse LU | 3,120 | 3.994 | 3.360 | 58 | — | 0.682 |
+| linear-77x39 | Jacobi | 3,120 | 10.723 | 10.029 | 48 | — | 1.175 |
 | quadratic-10x5 | frontal | 231 | 0.337 | 0.271 | 49 | — | 0.069 |
 | quadratic-10x5 | sparse LU | 231 | 1.544 | 1.218 | 51 | — | 0.216 |
 | quadratic-10x5 | Jacobi | 231 | 0.592 | 0.311 | 47 | — | 0.082 |
@@ -58,13 +59,12 @@ The N100 column is the same release on the Intel N100 report, for scale.
 | quadratic-80x40 | Jacobi | — | skipped (a smaller case failed or was too slow) | — | — | — | not converged |
 | quadratic-160x80 | frontal | 51,681 | 51.666 | 50.505 | 198 | — | 5.307 |
 | quadratic-160x80 | sparse LU | 51,681 | 49.120 | 46.874 | 173 | — | 5.722 |
-| linear-77x39 | Jacobi | 3,120 | 10.723 | 10.029 | 48 | — | 1.175 |
 | quadratic-160x80 | Jacobi | — | not converged | — | — | — | not converged |
 
 ## Notes
 
 - **Memory guard:** a run was stopped when it pushed more than 150 MB into swap, or after 600 s. After a failure, the larger cases of the same mesh type and code were skipped.
 - **Out of memory** means the 32-bit Node.js heap limit (about 700 MB by default here), not the machine's RAM.
-- **Firefox:** each run starts a fresh browser with an empty profile, which takes about 50 s on this machine. Solves were 4 to 25 times slower than in Node.js on the same machine, where on the N100 they are within about 2 times. Several Firefox processes do not fit well in 1 GB.
+- **Firefox:** each run starts a fresh browser with an empty profile, which takes about 50 s on this machine. Solves were 3 to 25 times slower than in Node.js on the same machine, where on the N100 they are within about 2 times. Several Firefox processes do not fit well in 1 GB.
 - **Jacobi, linear-77x39:** skipped in the main run after the 160×80 Jacobi case did not converge (the case list puts 77×39 after 160×80), and run again on its own afterwards. All five runs converged, with the same solution bit for bit as on x86-64.
 - The drivers for this machine are in [retro/](../../../../retro/), with the reasons for these choices.

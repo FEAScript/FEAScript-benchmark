@@ -33,7 +33,7 @@ What the runs show:
   51,681-node fin solves in 41 s with the sparse LU solver, against 4.7 s on the N100.
 - **Newer releases do more with 1 GB.** With 0.3.1, the frontal solver runs out of memory on the 160×80 fin mesh. With
   0.4.0 it solves it in 7.5 s, and the 320×160 mesh in 70 s with a peak of 193 MB.
-- **Firefox is the weak point here.** Each fresh browser takes about 50 s to start, and solves were 4 to 25 times
+- **Firefox is the weak point here.** Each fresh browser takes about 50 s to start, and solves were 3 to 25 times
   slower than in Node.js on the same machine. On the N100 the two are within about 2 times.
 
 ## How it was run

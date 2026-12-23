@@ -13,7 +13,7 @@
 | System | antiX 26 (386-full), Linux 5.10, i686 |
 | Other codes | none: Elmer and scikit-fem were not run on this machine |
 | Repeats | median of 5 fresh processes, or 1 when a solve took over 20 s |
-| Run on | 2026-12-24 |
+| Run on | 2026-12-23 |
 
 All the numbers are in [results.json](results.json), and the run log in [run.log](run.log).
 
