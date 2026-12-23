@@ -32,7 +32,7 @@
           warm,
           solution: Array.from(solutionField(cold.result)),
           crossOriginIsolated,
-          threadsUsed: cold.result.info?.threads ?? null,
+          threadsUsed: solveCase ? (cold.result.info?.threads ?? null) : null,
           userAgent: navigator.userAgent,
         });
       } catch (error) {
