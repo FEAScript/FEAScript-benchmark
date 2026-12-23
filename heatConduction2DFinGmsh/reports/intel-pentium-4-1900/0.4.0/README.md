@@ -16,7 +16,7 @@
 | Repeats | median of 5 fresh processes, or 1 when a solve took over 20 s |
 | Run on | 2026-12-23 |
 
-All the numbers are in [results.json](results.json) and [browsers.json](browsers.json), and the run log in [run.log](run.log).
+All the numbers are in [results_table.md](results_table.md), [results.json](results.json) and [browsers.json](browsers.json), and the run log in [run.log](run.log).
 
 Every nodal solution computed on this 32-bit Pentium 4 is identical, bit for bit, to the same case run with the same release on a 64-bit x86 PC (the largest difference is 0).
 
@@ -59,6 +59,61 @@ The N100 column is the same release on the Intel N100 report, for scale.
 | quad-quadratic-h0.1 | sparse LU | 22,657 | 15.638 | 14.379 | 102 | 116.078 | 1.677 |
 | quad-quadratic-h0.05 | frontal | 89,209 | 222.438 | 220.498 | 437 | timeout after 600 s | 17.402 |
 | quad-quadratic-h0.05 | sparse LU | 89,209 | 70.844 | 67.296 | 246 | timeout after 600 s | 7.161 |
+
+<!-- Plots: written by make_report.py from results.json -->
+## Accuracy
+
+<img src="plots/accuracy_tri.png" width="600" alt="RMS error against the exact solution on triangles">
+<img src="plots/accuracy_quad.png" width="600" alt="RMS error against the exact solution on quadrilaterals">
+
+## Assembly and solve time
+
+<img src="plots/solve_time_tri_linear.png" width="600" alt="Assembly and solve time, linear triangles">
+<img src="plots/solve_time_tri_quadratic.png" width="600" alt="Assembly and solve time, quadratic triangles">
+<img src="plots/solve_time_quad_linear.png" width="600" alt="Assembly and solve time, linear quadrilaterals">
+<img src="plots/solve_time_quad_quadratic.png" width="600" alt="Assembly and solve time, quadratic quadrilaterals">
+
+## Peak memory
+
+<img src="plots/memory_tri_linear.png" width="600" alt="Peak memory, linear triangles">
+<img src="plots/memory_tri_quadratic.png" width="600" alt="Peak memory, quadratic triangles">
+<img src="plots/memory_quad_linear.png" width="600" alt="Peak memory, linear quadrilaterals">
+<img src="plots/memory_quad_quadratic.png" width="600" alt="Peak memory, quadratic quadrilaterals">
+
+## Browsers
+
+Firefox 140.13.0, each run in a fresh headless browser on one core, with FEAScript on the main thread of the page. The first solve in a fresh process on the largest mesh of each case, with the slowdown against Node.js:
+
+| Case | Nodes | Node.js | Firefox |
+|---|---|---|---|
+| FEAScript frontal, quadratic triangles | 15,029 | 8.86 s | 157.23 s (17.7×) |
+| FEAScript sparse LU, quadratic triangles | 15,029 | 15.72 s | 119.57 s (7.6×) |
+| FEAScript frontal, quadratic quadrilaterals | 22,657 | 18.07 s | 385.79 s (21.4×) |
+| FEAScript sparse LU, quadratic quadrilaterals | 22,657 | 15.64 s | 116.08 s (7.4×) |
+
+The browsers give the same solutions as Node.js, bit for bit. Cases with a first solve over 20 s are timed once, with one repeated solve, instead of five times with three repeated solves. A case without a point on a plot was not measured, and each such case is listed in this report.
+
+Runs that could not be measured:
+
+- **firefox, tri-quadratic-h0.025, FEAScript frontal:** timeout after 600 s
+- **firefox, tri-quadratic-h0.025, FEAScript sparse LU:** timeout after 600 s
+- **firefox, quad-quadratic-h0.05, FEAScript frontal:** timeout after 600 s
+- **firefox, quad-quadratic-h0.05, FEAScript sparse LU:** timeout after 600 s
+
+Repeated solves that could not be measured:
+
+- **firefox, quad-quadratic-h0.1, FEAScript frontal:** timeout after 600 s
+
+<img src="plots/browsers_FEAScript_frontal_quadratic_triangles_first.png" width="600" alt="First solve: FEAScript frontal, quadratic triangles">
+<img src="plots/browsers_FEAScript_frontal_quadratic_triangles_repeated.png" width="600" alt="Repeated solves: FEAScript frontal, quadratic triangles">
+<img src="plots/browsers_FEAScript_sparse_LU_quadratic_triangles_first.png" width="600" alt="First solve: FEAScript sparse LU, quadratic triangles">
+<img src="plots/browsers_FEAScript_sparse_LU_quadratic_triangles_repeated.png" width="600" alt="Repeated solves: FEAScript sparse LU, quadratic triangles">
+<img src="plots/browsers_FEAScript_frontal_quadratic_quadrilaterals_first.png" width="600" alt="First solve: FEAScript frontal, quadratic quadrilaterals">
+<img src="plots/browsers_FEAScript_frontal_quadratic_quadrilaterals_repeated.png" width="600" alt="Repeated solves: FEAScript frontal, quadratic quadrilaterals">
+<img src="plots/browsers_FEAScript_sparse_LU_quadratic_quadrilaterals_first.png" width="600" alt="First solve: FEAScript sparse LU, quadratic quadrilaterals">
+<img src="plots/browsers_FEAScript_sparse_LU_quadratic_quadrilaterals_repeated.png" width="600" alt="Repeated solves: FEAScript sparse LU, quadratic quadrilaterals">
+
+<!-- End of the plots -->
 
 ## Notes
 

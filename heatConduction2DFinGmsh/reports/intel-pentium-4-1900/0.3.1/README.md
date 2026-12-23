@@ -15,7 +15,7 @@
 | Repeats | median of 5 fresh processes, or 1 when a solve took over 20 s |
 | Run on | 2026-12-23 |
 
-All the numbers are in [results.json](results.json), and the run log in [run.log](run.log).
+All the numbers are in [results_table.md](results_table.md) and [results.json](results.json), and the run log in [run.log](run.log).
 
 ## Times
 
@@ -56,6 +56,23 @@ The N100 column is the same release on the Intel N100 report, for scale.
 | quad-quadratic-h0.1 | sparse LU | 22,657 | 21.146 | 19.102 | 113 | 2.015 |
 | quad-quadratic-h0.05 | frontal | — | skipped (a smaller case failed or was too slow) | — | — | out of memory |
 | quad-quadratic-h0.05 | sparse LU | 89,209 | 99.725 | 91.163 | 293 | 8.215 |
+
+<!-- Plots: written by make_report.py from results.json -->
+## Assembly and solve time
+
+<img src="plots/solve_time_tri_linear.png" width="600" alt="Assembly and solve time, linear triangles">
+<img src="plots/solve_time_tri_quadratic.png" width="600" alt="Assembly and solve time, quadratic triangles">
+<img src="plots/solve_time_quad_linear.png" width="600" alt="Assembly and solve time, linear quadrilaterals">
+<img src="plots/solve_time_quad_quadratic.png" width="600" alt="Assembly and solve time, quadratic quadrilaterals">
+
+## Peak memory
+
+<img src="plots/memory_tri_linear.png" width="600" alt="Peak memory, linear triangles">
+<img src="plots/memory_tri_quadratic.png" width="600" alt="Peak memory, quadratic triangles">
+<img src="plots/memory_quad_linear.png" width="600" alt="Peak memory, linear quadrilaterals">
+<img src="plots/memory_quad_quadratic.png" width="600" alt="Peak memory, quadratic quadrilaterals">
+
+<!-- End of the plots -->
 
 ## Notes
 

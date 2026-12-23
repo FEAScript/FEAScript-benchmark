@@ -15,7 +15,7 @@
 | Repeats | median of 5 fresh processes, or 1 when a solve took over 20 s |
 | Run on | 2026-12-23 |
 
-All the numbers are in [results.json](results.json), and the run log in [run.log](run.log).
+All the numbers are in [results_table.md](results_table.md) and [results.json](results.json), and the run log in [run.log](run.log).
 
 ## Times
 
@@ -56,6 +56,23 @@ The N100 column is the same release on the Intel N100 report, for scale.
 | quadratic-80x40 | Jacobi | — | skipped (a smaller case failed or was too slow) | — | — | not converged |
 | quadratic-160x80 | frontal | — | skipped (a smaller case failed or was too slow) | — | — | out of memory |
 | quadratic-160x80 | sparse LU | 51,681 | 55.835 | 52.095 | 208 | 5.765 |
+
+<!-- Plots: written by make_report.py from results.json -->
+## Assembly and solve time
+
+<img src="plots/solve_time_linear.png" width="600" alt="Assembly and solve time with linear elements">
+<img src="plots/solve_time_quadratic.png" width="600" alt="Assembly and solve time with quadratic elements">
+
+## End-to-end time
+
+<img src="plots/end_to_end.png" width="600" alt="End-to-end time on the 77×39 mesh">
+
+## Peak memory
+
+<img src="plots/memory_linear.png" width="600" alt="Peak memory with linear elements">
+<img src="plots/memory_quadratic.png" width="600" alt="Peak memory with quadratic elements">
+
+<!-- End of the plots -->
 
 ## Notes
 

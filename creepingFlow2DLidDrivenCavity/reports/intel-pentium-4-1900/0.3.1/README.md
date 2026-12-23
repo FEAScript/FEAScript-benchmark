@@ -15,7 +15,7 @@
 | Repeats | median of 5 fresh processes, or 1 when a solve took over 20 s |
 | Run on | 2026-12-23 |
 
-All the numbers are in [results.json](results.json), and the run log in [run.log](run.log).
+All the numbers are in [results_table.md](results_table.md) and [results.json](results.json), and the run log in [run.log](run.log).
 
 ## Times
 
@@ -28,6 +28,21 @@ The N100 column is the same release on the Intel N100 report, for scale.
 | 16x16 | sparse LU | 1,089 | 15.372 | 14.860 | 76 | 1.440 |
 | 24x24 | sparse LU | 2,401 | 39.451 | 38.812 | 106 | 4.917 |
 | 32x32 | sparse LU | — | timeout (> 600 s) | — | — | 19.065 |
+
+<!-- Plots: written by make_report.py from results.json -->
+## Assembly and solve time
+
+<img src="plots/solve_time.png" width="600" alt="Assembly and solve time against the number of nodes">
+
+## End-to-end time
+
+<img src="plots/end_to_end.png" width="600" alt="End-to-end time on the 16×16 mesh">
+
+## Peak memory
+
+<img src="plots/memory.png" width="600" alt="Peak memory against the number of nodes">
+
+<!-- End of the plots -->
 
 ## Notes
 

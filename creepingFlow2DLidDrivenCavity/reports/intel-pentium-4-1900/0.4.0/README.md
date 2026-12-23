@@ -16,7 +16,7 @@
 | Repeats | median of 5 fresh processes, or 1 when a solve took over 20 s |
 | Run on | 2026-12-23 |
 
-All the numbers are in [results.json](results.json) and [browsers.json](browsers.json), and the run log in [run.log](run.log).
+All the numbers are in [results_table.md](results_table.md), [results.json](results.json) and [browsers.json](browsers.json), and the run log in [run.log](run.log).
 
 Every nodal solution computed on this 32-bit Pentium 4 is identical, bit for bit, to the same case run with the same release on a 64-bit x86 PC (the largest difference is 0).
 
@@ -33,6 +33,38 @@ The N100 column is the same release on the Intel N100 report, for scale.
 | 32x32 | sparse LU | 4,225 | 44.047 | 42.932 | 114 | 511.336 | 3.860 |
 | 48x48 | sparse LU | 9,409 | 72.328 | 70.789 | 197 | — | 8.672 |
 | 64x64 | sparse LU | — | out of memory | — | — | — | 22.138 |
+
+<!-- Plots: written by make_report.py from results.json -->
+## Assembly and solve time
+
+<img src="plots/solve_time.png" width="600" alt="Assembly and solve time against the number of nodes">
+
+## End-to-end time
+
+<img src="plots/end_to_end.png" width="600" alt="End-to-end time on the 16×16 mesh">
+
+## Peak memory
+
+<img src="plots/memory.png" width="600" alt="Peak memory against the number of nodes">
+
+## Browsers
+
+Firefox 140.13.0, each run in a fresh headless browser on one core, with FEAScript on the main thread of the page. The first solve in a fresh process on the largest mesh of each case, with the slowdown against Node.js:
+
+| Case | Nodes | Node.js | Firefox |
+|---|---|---|---|
+| Lid-driven cavity, sparse LU | 4,225 | 44.05 s | 511.34 s (11.6×) |
+
+The browsers give the same solutions as Node.js, bit for bit. Cases with a first solve over 20 s are timed once, with one repeated solve, instead of five times with three repeated solves. A case without a point on a plot was not measured, and each such case is listed in this report.
+
+Repeated solves that could not be measured:
+
+- **firefox, 32x32, FEAScript sparse LU:** timeout after 600 s
+
+<img src="plots/browsers_Lid_driven_cavity_sparse_LU_first.png" width="600" alt="First solve: Lid-driven cavity, sparse LU">
+<img src="plots/browsers_Lid_driven_cavity_sparse_LU_repeated.png" width="600" alt="Repeated solves: Lid-driven cavity, sparse LU">
+
+<!-- End of the plots -->
 
 ## Notes
 

@@ -38,7 +38,10 @@ def section(run_dir, plots_dir, results, tag, title):
         if not any(x["runtime"] == "node" and x["case"] == r["case"] and x["code"] == r["code"] for x in rows):
             rows.append({**r, "runtime": "node", "solve": base["solve"], "warmWall": base.get("warmWall"), "process": base["process"], "nodes": base["nodes"]})
     groups = list(dict.fromkeys(r["group"] for r in rows))
-    images, table = "", "| Case | Nodes | Node.js | Chromium | Firefox |\n|---|---|---|---|---|\n"
+    # Only the browsers of the run, such as Firefox alone on a machine where Chromium was not run
+    shown = [rt for rt in COLORS if rt == "node" or rt in data["versions"]]
+    images = ""
+    table = "| Case | Nodes | " + " | ".join(NAMES[rt] for rt in shown) + " |\n|---|---|" + "---|" * len(shown) + "\n"
     for group in groups:
         stem = "browsers_" + re.sub(r"\W+", "_", group).strip("_")
         chosen = [r for r in rows if r["group"] == group]
@@ -60,7 +63,7 @@ def section(run_dir, plots_dir, results, tag, title):
         nodes = max(r["nodes"] for r in chosen)
         largest = {r["runtime"]: r for r in chosen if r["nodes"] == nodes}
         base = largest.get("node")
-        cells = ["not measured" if rt not in largest else f"{largest[rt]['solve']:.2f} s" + ("" if rt == "node" else f" ({largest[rt]['solve'] / base['solve']:.1f}×)") for rt in COLORS]
+        cells = ["not measured" if rt not in largest else f"{largest[rt]['solve']:.2f} s" + ("" if rt == "node" else f" ({largest[rt]['solve'] / base['solve']:.1f}×)") for rt in shown]
         table += f"| {group} | {nodes:,} | " + " | ".join(cells) + " |\n"
     worst = max((r.get("maxDiffVsNode") or 0) for r in data["rows"])
     failed = [r for r in data["rows"] if "failed" in r]

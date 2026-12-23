@@ -36,6 +36,8 @@ What the runs show:
 - **Firefox is the weak point here.** Each fresh browser takes about 50 s to start, and solves were 3 to 25 times
   slower than in Node.js on the same machine. On the N100 the two are within about 2 times.
 
+<img src="../heatConduction2DFin/reports/intel-pentium-4-1900/by-version/linear-160x80.png" width="600" alt="FEAScript speed-up by version on the Pentium 4, 160×80 fin">
+
 ## How it was run
 
 The benchmarks' own `benchmark.py` scripts also run Elmer and scikit-fem and need NumPy, which this machine does not
@@ -58,4 +60,7 @@ Differences from the other machines, because of the hardware:
 - **A swap guard** stops a run that pushes more than 150 MB into swap (`SWAP_LIMIT_MB`), and every run stops after
   600 s (`FEA_TIMEOUT`). After a failure, the larger cases of the same mesh type and solver are skipped.
 - **Accuracy** was computed afterwards on another PC from the nodal results, with each benchmark's exact solution.
+- **Plots and `results_table.md`** were made afterwards on another PC, with each benchmark's own `make_report.py` and
+  `make_history.py`, as for the other machines. The README of each report is written by hand, with a table of the
+  times and notes, and `make_report.py` adds the plots to it ([report.py](report.py)).
 - The releases were installed from npm (`npm pack feascript@<version>`), so the code is exactly what users got.

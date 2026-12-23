@@ -15,6 +15,7 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 from browser import report as browser_report
+from retro import report as retro_report
 
 MACHINE, VERSION = sys.argv[1], sys.argv[2]
 RUN = os.path.join(HERE, "reports", MACHINE, VERSION)
@@ -22,6 +23,9 @@ ALL = json.load(open(os.path.join(RUN, "results.json")))
 meta = json.load(open(os.path.join(RUN, "meta.json")))
 TAG = f"FEAScript {VERSION}, {meta['cpu']}"
 R = [r for r in ALL if "failed" not in r]
+# A retro machine runs FEAScript alone, and its README is written by hand: see retro/
+HAS_ELMER = any(r["code"].startswith("Elmer") for r in R)
+RETRO = bool(meta.get("retro"))
 P = os.path.join(RUN, "plots"); os.makedirs(P, exist_ok=True)
 
 COLORS = {"FEAScript sparse LU": "#2a78d6", "FEAScript frontal": "#eb6834", "Elmer UMFPACK": "#1baf7a", "scikit-fem SuperLU": "#c0392b", "scikit-fem fine integration": "#7b52c7"}
@@ -62,17 +66,22 @@ for shape, label in SHAPES.items():
     lines = []
     for order, dash in zip(ORDERS, (1, 2)):
         for code in ("FEAScript sparse LU", "Elmer UMFPACK", "scikit-fem SuperLU") + (("scikit-fem fine integration",) if shape == "quad" else ()):
-            d = write(f"err_{shape}_{order}_{tag(code)}.dat", series(code, shape, order, "rmsErr"))
+            pts = series(code, shape, order, "rmsErr")
+            if not pts:
+                continue
+            d = write(f"err_{shape}_{order}_{tag(code)}.dat", pts)
             name = code.replace(" sparse LU", "").replace(" UMFPACK", "").replace(" SuperLU", "")
             lines.append(f"'{d}' u 1:2 w lp lw 2 dt {dash} pt {PT[code]} ps {1.0 if code.startswith('FEA') else 1.6} lc rgb '{COLORS[code]}' t '{name} ({order})'")
-    plot(f"accuracy_{shape}", f"RMS nodal error vs exact solution, {label}", "RMS error (K)", lines, "set key bottom left")
+    if lines:  # runs before 0.4.0 on a retro machine have no accuracy
+        plot(f"accuracy_{shape}", f"RMS nodal error vs exact solution, {label}", "RMS error (K)", lines, "set key bottom left")
+HAS_ACCURACY = any(r.get("rmsErr") is not None for r in R)
 
 # 2. Assembly and solve time, and peak memory, for each kind of element
 for shape, label in SHAPES.items():
     for order in ORDERS:
         for key, stem, ylabel, title, note in (
-            ("solve", "solve_time", "Time (s)", "Assembly + solve time", "Elmer timer resolution 0.01 s"),
-            ("peakMemoryMB", "memory", "Peak memory (MB)", "Peak memory", "Whole process: includes Node.js, Python or Elmer itself"),
+            ("solve", "solve_time", "Time (s)", "Assembly + solve time", "Elmer timer resolution 0.01 s" if HAS_ELMER else ""),
+            ("peakMemoryMB", "memory", "Peak memory (MB)", "Peak memory", "Whole process: includes Node.js, Python or Elmer itself" if HAS_ELMER else "Whole process: includes Node.js itself"),
         ):
             lines = []
             for code in ("FEAScript sparse LU", "FEAScript frontal", "Elmer UMFPACK", "scikit-fem SuperLU"):
@@ -80,7 +89,7 @@ for shape, label in SHAPES.items():
                 if pts:
                     d = write(f"{stem}_{shape}_{order}_{tag(code)}.dat", pts)
                     lines.append(f"'{d}' u 1:2 w lp lw 2 pt {PT[code]} ps 1.2 lc rgb '{COLORS[code]}' t '{code}'")
-            plot(f"{stem}_{shape}_{order}", f"{title}, {order} {label}", ylabel, lines, f"set label '{note}' at graph 0.98,0.05 right tc rgb '#777777'")
+            plot(f"{stem}_{shape}_{order}", f"{title}, {order} {label}", ylabel, lines, f"set label '{note}' at graph 0.98,0.05 right tc rgb '#777777'" if note else "")
 
 # 3. Results table
 cols = ["case", "nodes", "code", "solve", "linsolve", "process", "warmWall", "peakMemoryMB", "rmsErr", "maxErr", "maxDiffVsFEAScript", "nruns"]
@@ -90,7 +99,26 @@ for r in ALL:
     md += "| " + " | ".join(r["failed"] if (c == "solve" and "failed" in r) else fmt(r.get(c)) for c in cols) + " |\n"
 open(os.path.join(RUN, "results_table.md"), "w").write(md)
 
-# 4. README of the run
+# 4. The plot sections of the README, also put into the hand-written README of a retro run
+SECTIONS = ("""
+## Accuracy
+
+<img src="plots/accuracy_tri.png" width="600" alt="RMS error against the exact solution on triangles">
+<img src="plots/accuracy_quad.png" width="600" alt="RMS error against the exact solution on quadrilaterals">
+""" if HAS_ACCURACY else "") + """
+## Assembly and solve time
+
+""" + "".join(f'<img src="plots/solve_time_{s}_{o}.png" width="600" alt="Assembly and solve time, {o} {l}">\n' for s, l in SHAPES.items() for o in ORDERS) + """
+## Peak memory
+
+""" + "".join(f'<img src="plots/memory_{s}_{o}.png" width="600" alt="Peak memory, {o} {l}">\n' for s, l in SHAPES.items() for o in ORDERS)
+SECTIONS += browser_report.section(RUN, P, ALL, TAG, "Browsers")
+if RETRO:
+    retro_report.splice(RUN, SECTIONS)
+    print(RUN)
+    sys.exit()
+
+# 5. README of the run
 worst = lambda code, shape: max((r.get("maxDiffVsFEAScript") or 0) for r in R if r["code"] == code and r["shape"] == shape)
 direct = max(worst("FEAScript frontal", s) for s in SHAPES)
 elmer = max(worst("Elmer UMFPACK", s) for s in SHAPES)
@@ -119,18 +147,6 @@ All the numbers are in [results_table.md](results_table.md) and [results.json](r
 On every mesh it solved, with triangles and quadrilaterals, FEAScript's nodal temperatures match scikit-fem's to within {matched:.1e} when scikit-fem uses the same Gauss rules, and Elmer's (UMFPACK) to within {elmer:.1e}. The `frontal` and `lusolve` solvers agree to within {direct:.1e}.
 
 On distorted quadrilaterals these Gauss rules are not exact. With a much finer rule, scikit-fem's RMS error is lower than FEAScript's by {min(gains):.1f}% to {max(gains):.1f}%. On triangles the rules are exact, so the finer rule changes nothing.
-""" + ("\nRuns that could not be measured:\n" + "".join(f"\n- **{r['code']}, {r['case']}:** {r['failed']}" for r in failed) + "\n" if failed else "") + browser_report.no_repeat(ALL) + """
-## Accuracy
-
-<img src="plots/accuracy_tri.png" width="600" alt="RMS error against the exact solution on triangles">
-<img src="plots/accuracy_quad.png" width="600" alt="RMS error against the exact solution on quadrilaterals">
-
-## Assembly and solve time
-
-""" + "".join(f'<img src="plots/solve_time_{s}_{o}.png" width="600" alt="Assembly and solve time, {o} {l}">\n' for s, l in SHAPES.items() for o in ORDERS) + """
-## Peak memory
-
-""" + "".join(f'<img src="plots/memory_{s}_{o}.png" width="600" alt="Peak memory, {o} {l}">\n' for s, l in SHAPES.items() for o in ORDERS)
-md += browser_report.section(RUN, P, ALL, TAG, "Browsers")
+""" + ("\nRuns that could not be measured:\n" + "".join(f"\n- **{r['code']}, {r['case']}:** {r['failed']}" for r in failed) + "\n" if failed else "") + browser_report.no_repeat(ALL) + SECTIONS
 open(os.path.join(RUN, "README.md"), "w").write(md)
 print(RUN)
