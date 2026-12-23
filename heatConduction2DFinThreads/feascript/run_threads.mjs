@@ -13,6 +13,7 @@
 // includes meshing and assembly, which run on one thread. The time of the linear solver alone comes from the
 // library's debug log ("<method>: system solved in ... ms"). The output is one JSON line, last on stdout
 import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -20,7 +21,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // FEAScript-core checkout (FEASCRIPT_CORE, default: the sibling folder next to this repository), loaded from its
 // built bundle
 const core = process.env.FEASCRIPT_CORE ?? fileURLToPath(new URL("../../../FEAScript-core", import.meta.url));
-const { FEAScriptModel, logSystem } = await import(pathToFileURL(resolve(core, "dist/feascript.esm.js")).href);
+const lib = await import(pathToFileURL(resolve(core, "dist/feascript.esm.js")).href);
+const { logSystem } = lib;
+const { makeModel } = await import("./case.mjs");
 
 const [nx, ny] = [Number(process.argv[2]), Number(process.argv[3])];
 const order = process.argv[4];
@@ -39,20 +42,7 @@ console.info = console.warn = () => {};
 console.time = console.timeEnd = () => {};
 logSystem("debug");
 
-// The fin of heatConduction2DFin: T = 200 bottom and right, symmetry left, convection (1, 20) top, k = 1
-const model = new FEAScriptModel({
-  model: "heatConduction",
-  coefficients: { thermalConductivity: 1 },
-  geometry: { rectangle: [4, 2] },
-  meshConfig: { elements: "quadrilaterals", elementOrder: order, divisions: [nx, ny] },
-  boundaryConditions: {
-    bottom: { type: "constantTemperature", temperature: 200 },
-    left: { type: "symmetry" },
-    top: { type: "convection", h: 1, ambientTemperature: 20 },
-    right: { type: "constantTemperature", temperature: 200 },
-  },
-  solver: preconditioner ? { method, preconditioner } : { method },
-});
+const model = makeModel(lib, { nx, ny, order, method, preconditioner });
 
 const solves = [];
 for (let i = 0; i <= warm; i++) {
@@ -60,6 +50,10 @@ for (let i = 0; i <= warm; i++) {
   const t0 = performance.now();
   const result = await model.solveAsync({ threads });
   const wall = (performance.now() - t0) / 1000;
+  if (i === 0 && process.env.SOLUTION_OUT) {
+    // The solution of the cold solve, for the browsers to compare with (one value per line)
+    writeFileSync(process.env.SOLUTION_OUT, Array.from(result.solutionVector).join("\n"));
+  }
   const hash = createHash("sha256").update(Buffer.from(Float64Array.from(result.solutionVector).buffer)).digest("hex");
   solves.push({ wall, linear: linearSolveMs / 1000, hash, iterations: result.info.iterations, threadsUsed: result.info.threads,
     nodes: result.solutionVector.length });

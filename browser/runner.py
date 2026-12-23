@@ -132,6 +132,8 @@ def run_cases(cases, case_file, core, run_dir, feascript_results, pin, reps, war
             row = {**base, "nodes": case["nodes"], "solve": statistics.median(r["coldWall"] for r in runs), "process": statistics.median(r["process"] for r in runs),
                    "warmWall": statistics.median(first["warm"]) if first["warm"] else None, "nruns": len(runs),
                    "maxDiffVsNode": float(np.max(np.abs(solution - case["reference"])))}
+            if first.get("threadsUsed") is not None:  # Cases solved on several threads (solveCase)
+                row["threadsUsed"] = first["threadsUsed"]
             rows.append(row)
             print(json.dumps(row), flush=True)
     server.shutdown()

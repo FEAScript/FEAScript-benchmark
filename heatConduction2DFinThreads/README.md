@@ -39,6 +39,7 @@ The solver on several threads is PCG with the Jacobi preconditioner (`method: "p
 - **Same bits:** every thread count must give the same solution, bit for bit, as one thread (a hash of the solution vector, for every solve); the script stops otherwise
 - **A quiet machine:** before each process the script measures, for one second, how many cores other programs keep busy. If that is more than half a core, the report says the machine was busy and its times are not comparable
 - **No pinning:** the processes are not pinned to one core, since the workers need several. The machine's physical cores, logical processors and NUMA nodes are in `meta.json`
+- **In the browsers:** the same solve in headless Chromium and Firefox, on a page served with the COOP and COEP headers (cross-origin isolated, which `SharedArrayBuffer` needs), on 1, 2, 4 and 8 threads, for the 20,301 and 80,601-node meshes. Each run starts a fresh browser, and the solution must match that of Node.js on one thread bit for bit. The page and the server are those of the other benchmarks ([`../browser`](../browser/)); the case file `feascript/case.mjs` builds the same model in Node.js and in the browser
 - **FEAScript as users load it:** the built bundle `dist/feascript.esm.js` from a [FEAScript-core](https://github.com/FEAScript/FEAScript-core) checkout, by default the sibling folder `../FEAScript-core`
 
 ## How to run the benchmark
@@ -53,6 +54,7 @@ python3 make_report.py amd-ryzen-5-9600x 0.5.0-rc.1
 
 `run_all.py` runs it with the other benchmarks. For a FEAScript version without `solveAsync({ threads })`, it prints a note and writes no report.
 
+- **`NO_BROWSERS=1`** runs only Node.js, and **`ONLY_BROWSERS=1`** only the browsers (after a Node.js run of the same version, whose report it adds to). The browsers need Chromium, Firefox and the Python of the benchmark packages (NumPy): `~/.venvs/feascript-benchmark/bin/python benchmark.py`
 - **`ONLY=quadratic-200x100`** (or another case) runs one case
 - **`THREADS=1,8,16,32,64`** chooses the thread counts; the first one is the reference for the speed-up and the bits, so start with 1
 - **`REPS=5`** and **`WARM=5`** change the number of processes per time and of warm solves per process
@@ -60,7 +62,7 @@ python3 make_report.py amd-ryzen-5-9600x 0.5.0-rc.1
 
 On a machine with several NUMA nodes, such as a large AMD Threadripper or EPYC, memory filled by one thread sits on one node. Running the benchmark under `numactl --interleave=all` spreads it over all of them.
 
-The scripts need Node.js 18 or later and Python 3 with no extra packages.
+The Node.js part needs Node.js 18 or later and Python 3 with no extra packages; the browsers also need NumPy.
 
 ## License
 

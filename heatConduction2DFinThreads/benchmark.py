@@ -14,6 +14,10 @@ preconditioner, and compares the solvers on one thread: sparse LU, PCG with Jaco
 FEAScript-core #119). Each process solves the model once cold, which starts the worker pool, then WARM more times.
 Every thread count must give the same solution, bit for bit, as one thread. Before each process the script measures,
 for one second, how many cores other programs keep busy: times measured on a busy machine are not comparable.
+
+Then the same solve runs in headless Chromium and Firefox (../browser, on a cross-origin isolated page) on 1, 2, 4
+and 8 threads, for the two mid-size meshes, against the solution of Node.js on one thread. NO_BROWSERS=1 skips the
+browsers, ONLY_BROWSERS=1 runs only them; the browsers need NumPy (the benchmark's Python environment).
 """
 import json, os, platform, re, statistics, subprocess, sys, time
 
@@ -43,6 +47,9 @@ WARM = int(os.environ.get("WARM", 3))  # warm solves per process, after the cold
 TIMEOUT = int(os.environ.get("FEA_TIMEOUT", 1800))  # seconds per process
 ONLY = os.environ.get("ONLY")  # e.g. "quadratic-200x100" for quick tests
 BUSY_CORES = 0.5  # other programs keeping more cores than this busy before a process mark the run as busy
+# The browsers: the meshes and thread counts, fewer than in Node.js since each run starts a fresh browser
+BROWSER_MESHES = [("quadratic", 100, 50), ("quadratic", 200, 100)]
+BROWSER_THREADS = [t for t in (1, 2, 4, 8) if t <= LOGICAL]
 
 
 def sh(*cmd):
@@ -152,12 +159,42 @@ def write_meta(rows):
     return meta
 
 
+def browser_cases():
+    """The browser cases: each mesh on each thread count, against the solution of Node.js on one thread."""
+    for order, nx, ny in BROWSER_MESHES:
+        label = f"{order}-{nx}x{ny}"
+        if ONLY and ONLY != label:
+            continue
+        reference_file = os.path.join(RUN, f"node-solution-{label}.txt")
+        subprocess.run(["node", os.path.join(HERE, "feascript", "run_threads.mjs"), str(nx), str(ny), order, THREADED[1], THREADED[2], "1", "0"],
+                       capture_output=True, text=True, timeout=TIMEOUT, check=True,
+                       env={**os.environ, "FEASCRIPT_CORE": CORE, "SOLUTION_OUT": reference_file})
+        with open(reference_file) as f:
+            reference = [float(line) for line in f]
+        os.remove(reference_file)  # Nodal results are not committed
+        for threads in BROWSER_THREADS:
+            yield {"name": label, "code": f"{THREADED[0]}, {threads} thread{'s' if threads > 1 else ''}", "group": THREADED[0],
+                   "nodes": len(reference), "reference": reference,
+                   "params": {"nx": nx, "ny": ny, "order": order, "method": THREADED[1], "preconditioner": THREADED[2], "threads": threads}}
+
+
+def run_browsers():
+    sys.path.insert(0, os.path.join(HERE, ".."))
+    from browser import runner as browser_runner  # Needs NumPy, so only imported for the browsers
+    import numpy as np
+    cases = [{**case, "reference": np.array(case["reference"])} for case in browser_cases()]
+    # No pinning (the workers need several cores); the results of each browser go in the report folder
+    browser_runner.run_cases(cases, os.path.join(HERE, "feascript", "case.mjs"), CORE, RUN, os.path.join(RUN, "browsers"), [], REPS, WARM, None)
+
+
 def main():
     bundle = os.path.join(CORE, "dist", "feascript.esm.js")
     if not os.path.exists(bundle) or "solveAsync({ threads" not in open(bundle).read():
         print(f"FEAScript {VERSION} has no solveAsync({{ threads }}) (added in 0.5.0): skipping the threads benchmark")
         return
     os.makedirs(RUN, exist_ok=True)
+    if os.environ.get("ONLY_BROWSERS"):
+        return run_browsers()
     rows = []
     for order, nx, ny in MESHES:
         if not ONLY or ONLY == f"{order}-{nx}x{ny}":
@@ -169,6 +206,8 @@ def main():
         print(f"WARNING: other programs kept {meta['maxBusyCoresBefore']:.2f} cores busy before a process; the times are not comparable")
     if not all(r["sameAsOneThread"] is not False for r in rows):
         sys.exit("A thread count did not give the same solution as one thread")
+    if not os.environ.get("NO_BROWSERS"):
+        run_browsers()
 
 
 if __name__ == "__main__":

@@ -5,13 +5,14 @@
     <title>FEAScript benchmark</title>
   </head>
   <body>
-    <!-- Runs the case in the query string on the main thread and posts the result to the benchmark server -->
+    <!-- Runs the case in the query string on the main thread and posts the result to the benchmark server. A case
+         that exports solveCase(model, params) is solved with it (e.g. solveAsync with threads), others with solve() -->
     <script type="module">
       const query = new URLSearchParams(location.search);
       const report = (body) => fetch("/result", { method: "POST", body: JSON.stringify(body) });
       try {
         const lib = await import("/core/feascript.esm.js");
-        const { makeModel, solutionField } = await import("/case.mjs");
+        const { makeModel, solutionField, solveCase } = await import("/case.mjs");
         const params = JSON.parse(query.get("params"));
         const readMesh = async (name) => (await fetch(`/mesh/${name}`)).text();
         console.log = console.info = console.warn = () => {};
@@ -19,7 +20,7 @@
         async function runOnce() {
           const model = await makeModel(lib, params, readMesh);
           const t0 = performance.now();
-          const result = model.solve();
+          const result = solveCase ? await solveCase(model, params) : model.solve();
           return { result, wall: (performance.now() - t0) / 1000 };
         }
 
@@ -31,6 +32,7 @@
           warm,
           solution: Array.from(solutionField(cold.result)),
           crossOriginIsolated,
+          threadsUsed: cold.result.info?.threads ?? null,
           userAgent: navigator.userAgent,
         });
       } catch (error) {

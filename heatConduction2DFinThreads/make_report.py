@@ -72,6 +72,34 @@ for case in cases:
             out.append(f"| {SOLVER_NAMES[r['solver']]} | {iterations} | {r['wall']:.3f} | {r['linear']:.3f} |")
     out.append("")
 
+# The browsers (benchmark.py without NO_BROWSERS): the same solve in headless Chromium and Firefox
+browsers_file = os.path.join(RUN, "browsers.json")
+if os.path.exists(browsers_file):
+    browsers = json.load(open(browsers_file))
+    brows = [r for r in browsers["rows"] if "failed" not in r]
+    out += ["## In the browsers", "",
+            "The same solve with `solveAsync({ threads })` in headless browsers, on a cross-origin isolated page (served "
+            "with the COOP and COEP headers, which `SharedArrayBuffer` needs), each run in a fresh browser. The time is "
+            "the median of the warm solves; \"same bits\" compares the solution with that of Node.js on one thread.", ""]
+    for browser, version in browsers["versions"].items():
+        isolated = browsers["crossOriginIsolated"].get(browser)
+        out += [f"**{browser.capitalize()} {version}** (cross-origin isolated: {'yes' if isolated else 'no'})", "",
+                "| Mesh | Nodes | Threads | Threads used | Solve (s) | Speed-up | Same bits as Node.js |",
+                "|---|---:|---:|---:|---:|---:|:---:|"]
+        for case in dict.fromkeys(r["case"] for r in brows if r["runtime"] == browser):
+            group = [r for r in brows if r["runtime"] == browser and r["case"] == case]
+            one = next((r for r in group if r.get("threadsUsed") == 1), group[0])
+            for r in group:
+                wall = r["warmWall"] or r["solve"]
+                threads = int(r["code"].split(", ")[1].split()[0])
+                same = "yes" if r["maxDiffVsNode"] == 0 else f"no ({r['maxDiffVsNode']:.1e})"
+                out.append(f"| {case.split('-')[1]} | {r['nodes']:,} | {threads} | {r.get('threadsUsed', '–')} | {wall:.3f} | "
+                           f"{(one['warmWall'] or one['solve']) / wall:.2f}× | {same} |")
+        failed = [r for r in browsers["rows"] if r["runtime"] == browser and "failed" in r]
+        if failed:
+            out += ["", "Failed: " + "; ".join(f"{r['case']} {r['code']}: {r['failed']}" for r in failed)]
+        out.append("")
+
 out += ["## Setup", "",
         f"- FEAScript {meta['feascriptVersion']} (package {meta['feascriptPackageVersion']}, commit `{meta['feascriptCommit']}`"
         + (", with uncommitted changes in `src/`" if meta["feascriptUncommittedChanges"] else "") + f"), loaded from `{meta['feascriptEntry']}`",
