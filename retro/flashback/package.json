@@ -1,0 +1,15 @@
+{
+  "name": "feascript-flashback-build",
+  "private": true,
+  "description": "Tools that convert the lite build of FEAScript to JavaScript of 2001",
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node test.mjs" },
+  "devDependencies": {
+    "@babel/core": "^7.0.0",
+    "@babel/plugin-transform-member-expression-literals": "^7.0.0",
+    "@babel/plugin-transform-property-literals": "^7.0.0",
+    "@babel/preset-env": "^7.0.0",
+    "acorn": "^8.0.0",
+    "feascript": "0.4.3"
+  }
+}

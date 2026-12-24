@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<!--
+ * ════════════════════════════════════════════════════════════════
+ *  FEAScript Benchmark
+ *  Finite Element Simulation in JavaScript
+ *  https://github.com/FEAScript/FEAScript-benchmark
+ *  MIT License © 2026–2027 FEAScript
+ * ════════════════════════════════════════════════════════════════
+-->
+
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>FEAScript Flashback</title>
+<style type="text/css">
+body { background: #008080; color: #000000; margin: 16px; font: 12px Tahoma, "MS Sans Serif", Arial, sans-serif; }
+table { font-size: 12px; }
+.window { width: 620px; margin: 0 auto; background: #d4d0c8; border: 2px outset #ffffff; text-align: left; }
+.title { background: #000080; color: #ffffff; font-weight: bold; padding: 3px 6px; }
+.content { padding: 12px; }
+.content p { margin: 0 0 10px 0; }
+.sunken { border: 2px inset #ffffff; background: #ffffff; }
+#plot { position: relative; width: 480px; height: 240px; overflow: hidden; }
+#report td { padding: 2px 10px 2px 0; vertical-align: top; }
+button { font: 12px Tahoma, "MS Sans Serif", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<center>
+<div class="window">
+<div class="title">FEAScript Flashback</div>
+<div class="content">
+<p><b>A finite element solver, in a browser from the days of Windows 98.</b> This page solves the temperature of a cooling fin
+with <a href="http://feascript.com/">FEAScript</a>, on your own computer. Nothing is sent anywhere.</p>
+<p>
+<button type="button" id="mesh0" onclick="run(0)">45 nodes</button>
+<button type="button" id="mesh1" onclick="run(1)">153 nodes</button>
+<button type="button" id="mesh2" onclick="run(2)">561 nodes</button>
+<button type="button" id="mesh3" onclick="run(3)">1225 nodes</button>
+</p>
+<p id="status">Choose a mesh. Start with the smallest one.</p>
+<table id="report" cellspacing="0" cellpadding="0" border="0">
+<tr><td>Solve time</td><td id="time">-</td></tr>
+<tr><td>Same as a modern PC?</td><td id="same">-</td></tr>
+<tr><td>Browser</td><td id="browser">-</td></tr>
+</table>
+<br>
+<table cellspacing="0" cellpadding="0" border="0"><tr>
+<td><div class="sunken"><div id="plot"></div></div></td>
+<td valign="top" style="padding-left:10px" id="legend">&nbsp;</td>
+</tr></table>
+<br>
+<p>The fin is 4 m by 2 m: 200 &deg;C on the right and at the bottom, air at 20 &deg;C on top, symmetry on the left.</p>
+</div>
+</div>
+</center>
+<script type="text/javascript">
+function byId(id) { return document.getElementById(id); }
+window.onerror = function (message, file, line) {
+  byId("status").innerHTML = "Error: " + message + " (" + file + ", line " + line + ")";
+  setButtons(false);
+  return false;
+};
+function setButtons(disabled) {
+  for (var i = 0; i < 4; i++) byId("mesh" + i).disabled = disabled;
+}
+byId("browser").innerHTML = navigator.userAgent.replace(/</g, "&lt;");
+</script>
+<script type="text/javascript" src="feascript-flashback.js"></script>
+<script type="text/javascript" src="case.js"></script>
+<script type="text/javascript" src="reference.js"></script>
+<script type="text/javascript" src="compare.js"></script>
+<script type="text/javascript" src="plot.js"></script>
+<script type="text/javascript">
+function run(index) {
+  setButtons(true);
+  byId("status").innerHTML = "Solving. The browser does not answer until it is done...";
+  // Gives the browser time to show the message
+  setTimeout(function () {
+    try {
+      solve(MESHES[index][0], MESHES[index][1]);
+    } catch (error) {
+      byId("status").innerHTML = "Error: " + error.message;
+      setButtons(false);
+    }
+  }, 100);
+}
+function solve(nx, ny) {
+  var start = new Date().getTime(), values, seconds, report, plot, legend = "", i;
+  values = makeFin(nx, ny).solve().solutionVector;
+  seconds = (new Date().getTime() - start) / 1000;
+  report = compareWithReference(values, nx + "x" + ny);
+  plot = plotHtml(values, nx, ny);
+  byId("plot").innerHTML = plot.html;
+  for (i = BANDS.length - 1; i >= 0; i--)
+    legend += '<tr><td width="16" bgcolor="' + BANDS[i] + '">&nbsp;<\/td><td>&nbsp;' +
+      Math.round(plot.min + (plot.max - plot.min) * (i + 0.5) / BANDS.length) + " &deg;C<\/td><\/tr>";
+  byId("legend").innerHTML = '<table cellspacing="0" cellpadding="0" border="0">' + legend + "<\/table>";
+  byId("status").innerHTML = "Done: " + values.length + " nodes, " + nx * ny + " quadratic elements.";
+  byId("time").innerHTML = seconds + " s";
+  byId("same").innerHTML = report.same === report.nodes
+    ? "<b>Yes, bit for bit<\/b>, at all " + report.nodes + " nodes"
+    : report.same + " of " + report.nodes + " nodes are identical. Largest difference: " + report.largest + " &deg;C";
+  setButtons(false);
+}
+// index.html?1 solves the second mesh at once
+if (/^\?[0-3]$/.test(location.search)) run(Number(location.search.substring(1)));
+</script>
+</body>
+</html>

@@ -46,7 +46,9 @@ elmer_vtu.py          reads Elmer's binary VTU results
 refresh_elmer.py      shared steps of REFRESH_ELMER=1
 fill_repeats.py       adds missing Node.js repeated solves to a report
 rerun_lu.py           reruns the sparse LU cases of a report
-retro/                drivers for the retro PC (FEAScript only, no NumPy)
+retro/                FEAScript on retro PCs
+  linux/              drivers of the benchmarks on Linux (FEAScript only, no NumPy)
+  flashback/          FEAScript for Internet Explorer 6 and Firefox 2
 ```
 
 The results of each code are kept under its own version, since Elmer and scikit-fem do not change with the FEAScript version. Every run measures all the codes again, so that their times come from the same session: the `results.json` in a code's folder holds its latest numbers, and the one in `reports/` the numbers of all the codes in that run. Machines come first because times can only be compared on the same machine. Nodal results (`.csv`) are not committed.
@@ -79,7 +81,7 @@ Two scripts rerun part of a report on the FEAScript-core commit it was measured 
 - **FEAScript as users load it:** the benchmarks load the built bundle `dist/feascript.esm.js` from a [FEAScript-core](https://github.com/FEAScript/FEAScript-core) checkout, by default the sibling folder `../FEAScript-core`
 - **Recorded setup:** each run writes a `meta.json` with the FEAScript version and commit, the versions of the other software, the machine and its memory, the operating system, and the date
 - **Machines:** the results so far were measured on an AMD Ryzen 5 9600X with 14.7 GB of usable RAM and on an Intel N100 with 7.5 GB, both on Linux Mint 22.3. Chromium and Firefox are the builds that it packages. The N100 is a low-power CPU whose speed varied by up to 20% between runs, so small differences on it mean little
-- **A retro PC:** the fin, Gmsh fin and cavity benchmarks were also run with FEAScript alone on a Pentium 4 from 2001, to see how far back FEAScript works. It is not a machine for simulations today, and its times are not a guide to current hardware: see [retro/](retro/README.md)
+- **A retro PC:** the fin, Gmsh fin and cavity benchmarks were also run with FEAScript alone on a Pentium 4 from 2001 running antiX 26 (386-full, 32-bit, Linux 5.10.240-antix.1-486-smp), to see how far back FEAScript works. It is not a machine for simulations today, and its times are not a guide to current hardware: see [retro/](retro/README.md)
 - **Elmer build:** the results so far use a nightly build of Elmer from the [Elmer PPA](https://launchpad.net/~elmer-csc-ubuntu/+archive/ubuntu/elmer-csc-ppa), version 26.2, built from commit [`56b16bd49`](https://github.com/ElmerCSC/elmerfem/commit/56b16bd49564d5b16fdc57862ccda024043b0f39) of 2026-11-02, which is newer than the 26.2.1 release
 - **One folder per machine and version:** results are kept by machine, and by the version of each code, so runs on different machines are never mixed. `make_history.py` plots FEAScript's speed-up by version for each benchmark and machine
 
