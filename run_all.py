@@ -3,7 +3,7 @@
 #  FEAScript Benchmark
 #  Finite Element Simulation in JavaScript
 #  https://github.com/FEAScript/FEAScript-benchmark
-#  MIT License © 2026 FEAScript
+#  MIT License © 2026–2027 FEAScript
 # ════════════════════════════════════════════════════════════════
 
 """Run every benchmark for a FEAScript version: benchmarks, reports and the speed-up plots by version.

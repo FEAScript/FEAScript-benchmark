@@ -3,7 +3,7 @@
 #  FEAScript Benchmark
 #  Finite Element Simulation in JavaScript
 #  https://github.com/FEAScript/FEAScript-benchmark
-#  MIT License © 2026 FEAScript
+#  MIT License © 2026–2027 FEAScript
 # ════════════════════════════════════════════════════════════════
 
 """Rerun the sparse LU (lusolve) cases of a report, in Node.js and the browsers, without rerunning the rest.

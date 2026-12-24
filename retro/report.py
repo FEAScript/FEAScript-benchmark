@@ -2,7 +2,7 @@
 #  FEAScript Benchmark
 #  Finite Element Simulation in JavaScript
 #  https://github.com/FEAScript/FEAScript-benchmark
-#  MIT License © 2026 FEAScript
+#  MIT License © 2026–2027 FEAScript
 # ════════════════════════════════════════════════════════════════
 
 """The README of a retro run is written by hand, with its times table and notes. make_report.py adds its plots to it."""

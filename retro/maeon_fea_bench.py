@@ -3,7 +3,7 @@
 #  FEAScript Benchmark
 #  Finite Element Simulation in JavaScript
 #  https://github.com/FEAScript/FEAScript-benchmark
-#  MIT License © 2026 FEAScript
+#  MIT License © 2026–2027 FEAScript
 # ════════════════════════════════════════════════════════════════
 
 """FEAScript fin benchmark on maeon (Pentium 4, 1 GB): the FEAScript part of heatConduction2DFin/benchmark.py,

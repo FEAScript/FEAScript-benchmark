@@ -3,7 +3,7 @@
 #  FEAScript Benchmark
 #  Finite Element Simulation in JavaScript
 #  https://github.com/FEAScript/FEAScript-benchmark
-#  MIT License © 2026 FEAScript
+#  MIT License © 2026–2027 FEAScript
 # ════════════════════════════════════════════════════════════════
 
 """The browser part of a FEAScript benchmark on maeon, in Firefox only, with FEAScript-benchmark's own

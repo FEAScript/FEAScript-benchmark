@@ -2,7 +2,7 @@
 #  FEAScript Benchmark
 #  Finite Element Simulation in JavaScript
 #  https://github.com/FEAScript/FEAScript-benchmark
-#  MIT License © 2026 FEAScript
+#  MIT License © 2026–2027 FEAScript
 # ════════════════════════════════════════════════════════════════
 
 """Shared steps of REFRESH_ELMER=1, which writes Elmer's nodal results again and recomputes the accuracy columns.

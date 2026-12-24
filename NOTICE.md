@@ -1,7 +1,7 @@
 # NOTICE
 
 FEAScript-benchmark
-Copyright (c) 2026 FEAScript
+Copyright (c) 2026-2027 FEAScript
 
 The benchmarks run the following third-party software. None of it is included in this repository. The `results/` and `reports/` folders contain numerical results produced by these programs, not their code.
 

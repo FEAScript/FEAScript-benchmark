@@ -2,7 +2,7 @@
 !  FEAScript Benchmark
 !  Finite Element Simulation in JavaScript
 !  https://github.com/FEAScript/FEAScript-benchmark
-!  MIT License © 2026 FEAScript
+!  MIT License © 2026–2027 FEAScript
 ! ════════════════════════════════════════════════════════════════
 
 ! Stokes flow in the lid-driven unit cavity, Q2-Q1 (hierarchic p:2 velocity on a bilinear mesh)
