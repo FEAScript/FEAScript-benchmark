@@ -25,7 +25,8 @@ What the runs show:
 - **Newer releases do more with 1 GB.** With 0.3.1, the frontal solver runs out of memory on the 160×80 fin mesh. With
   0.4.0 it solves it in 7.5 s, and the 320×160 mesh in 70 s with a peak of 193 MB.
 - **Firefox is the weak point here.** Each fresh browser takes about 50 s to start, and solves were 3 to 25 times
-  slower than in Node.js on the same machine. On the N100 the two are within about 2 times.
+  slower than in Node.js on the same machine. On the N100 the same cases take 0.6 to 3.6
+  times the Node.js time.
 
 <img src="../../heatConduction2DFin/reports/intel-pentium-4-1900/by-version/linear-160x80.png" width="600" alt="FEAScript speed-up by version on the Pentium 4, 160×80 fin">
 
