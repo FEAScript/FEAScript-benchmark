@@ -1,3 +1,10 @@
+// ════════════════════════════════════════════════════════════════
+//  FEAScript Benchmark
+//  Finite Element Simulation in JavaScript
+//  https://github.com/FEAScript/FEAScript-benchmark
+//  MIT License © 2026–2027 FEAScript
+// ════════════════════════════════════════════════════════════════
+
 // 2D fin, 4 x 2. Meshed by benchmark.py with: gmsh fin.geo -2 -setnumber h <size> -setnumber quads <0|1> -setnumber degree <1|2> -format msh41 -o <mesh>
 SetFactory("Built-in");
 If (!Exists(h)) h = 0.1; EndIf
