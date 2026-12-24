@@ -10,7 +10,7 @@
 | Loaded from | `dist/feascript.esm.js` |
 | Node.js | v20.20.2, unofficial 32-bit x86 build |
 | Machine | Intel(R) Pentium(R) 4 CPU 1.90GHz (Willamette, 256 KB L2), 1 GB PC133 SDRAM, Intel 845 (DFI NB32-SC) |
-| System | antiX 26 (386-full), Linux 5.10, i686 |
+| System | antiX 26 (386-full), Linux 5.10.240-antix.1-486-smp, i686 |
 | Other codes | none: Elmer and scikit-fem were not run on this machine |
 | Repeats | median of 5 fresh processes, or 1 when a solve took over 20 s |
 | Run on | 2026-12-23 |

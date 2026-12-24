@@ -11,7 +11,7 @@ import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 from browser import report as browser_report
-from retro import report as retro_report
+from retro.linux import report as retro_report
 
 # Usage: python3 make_report.py <machine> <version>   (a folder reports/<machine>/<version>/)
 MACHINE, VERSION = sys.argv[1], sys.argv[2]

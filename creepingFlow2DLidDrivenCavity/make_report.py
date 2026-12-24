@@ -16,7 +16,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 from browser import report as browser_report
-from retro import report as retro_report
+from retro.linux import report as retro_report
 
 MACHINE, VERSION = sys.argv[1], sys.argv[2]
 RUN = os.path.join(HERE, "reports", MACHINE, VERSION)

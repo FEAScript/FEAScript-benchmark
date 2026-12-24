@@ -6,23 +6,23 @@
 #  MIT License © 2026–2027 FEAScript
 # ════════════════════════════════════════════════════════════════
 
-"""FEAScript fin benchmark on maeon (Pentium 4, 1 GB): the FEAScript part of heatConduction2DFin/benchmark.py,
+"""The benchmarks on a retro PC with Linux: the FEAScript part of heatConduction2DFin/benchmark.py and the others,
 with the same cases, solvers and repeats, but standard library only (no numpy, Elmer or scikit-fem).
 
-Differences from benchmark.py, all because of the machine:
+Differences from those scripts, all because of the machines:
 - no GNU time: peak memory is the process's VmHWM, read from /proc while it runs;
 - a guard stops a run when swap use grows by more than SWAP_LIMIT_MB, and reports it as "out of memory (swapping)";
 - after a failure, or a first run over SKIP_AFTER seconds, the larger cases of that order and solver are skipped.
 Accuracy is computed afterwards on another machine from the nodal results (.csv) of the first run.
 
-Usage: FEASCRIPT_CORE=<core> [SUITE=fin|gmsh|cavity] python3 retro/maeon_fea_bench.py <out dir>
+Usage: FEASCRIPT_CORE=<core> [SUITE=fin|gmsh|cavity] python3 retro/linux/benchmark.py <out dir>
 """
 import json, os, statistics, subprocess, sys, time
 
 OUT = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUITE = os.environ.get("SUITE", "fin")
-BENCH = os.path.dirname(HERE)  # this repository
+BENCH = os.path.dirname(os.path.dirname(HERE))  # this repository
 FOLDER = {"fin": "heatConduction2DFin", "gmsh": "heatConduction2DFinGmsh", "cavity": "creepingFlow2DLidDrivenCavity"}[SUITE]
 RUNNER = os.path.join(BENCH, FOLDER, "feascript", "run_feascript.mjs")
 # Each case: (name, group, extra record fields, {code: arguments before <outCsv> <warm>}). After a failure, the

@@ -6,17 +6,17 @@
 #  MIT License © 2026–2027 FEAScript
 # ════════════════════════════════════════════════════════════════
 
-"""The browser part of a FEAScript benchmark on maeon, in Firefox only, with FEAScript-benchmark's own
-browser/runner.py. maeon has no numpy, so a minimal stand-in covers the one place runner.py uses it (the largest
+"""The browser part of a FEAScript benchmark on a retro PC, in Firefox only, with FEAScript-benchmark's own
+browser/runner.py. Such a PC has no numpy, so a minimal stand-in covers the one place runner.py uses it (the largest
 difference from the Node.js solution), and the browsers are reduced to Firefox (there is no Chromium).
 
-Usage: FEASCRIPT_CORE=<core> SUITE=fin|gmsh|cavity python3 retro/maeon_browser.py <node run dir> <out dir>
-<node run dir> is the maeon_fea_bench.py output of the same suite and version (its csv/ is the reference).
+Usage: FEASCRIPT_CORE=<core> SUITE=fin|gmsh|cavity python3 retro/linux/benchmark_browser.py <node run dir> <out dir>
+<node run dir> is the benchmark.py output of the same suite and version (its csv/ is the reference).
 """
 import csv, os, re, subprocess, sys, types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BENCH = os.path.dirname(HERE)  # this repository
+BENCH = os.path.dirname(os.path.dirname(HERE))  # this repository
 
 
 class Arr(list):
