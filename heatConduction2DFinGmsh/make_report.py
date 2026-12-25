@@ -28,8 +28,8 @@ HAS_ELMER = any(r["code"].startswith("Elmer") for r in R)
 RETRO = bool(meta.get("retro"))
 P = os.path.join(RUN, "plots"); os.makedirs(P, exist_ok=True)
 
-COLORS = {"FEAScript sparse LU": "#2a78d6", "FEAScript frontal": "#eb6834", "Elmer UMFPACK": "#1baf7a", "scikit-fem SuperLU": "#c0392b", "scikit-fem fine integration": "#7b52c7"}
-PT = {"FEAScript sparse LU": 7, "FEAScript frontal": 5, "Elmer UMFPACK": 9, "scikit-fem SuperLU": 4, "scikit-fem fine integration": 15}
+COLORS = {"FEAScript sparse LU": "#2a78d6", "FEAScript frontal": "#eb6834", "FEAScript PCG": "#0a9fb5", "Elmer UMFPACK": "#1baf7a", "scikit-fem SuperLU": "#c0392b", "scikit-fem fine integration": "#7b52c7"}
+PT = {"FEAScript sparse LU": 7, "FEAScript frontal": 5, "FEAScript PCG": 6, "Elmer UMFPACK": 9, "scikit-fem SuperLU": 4, "scikit-fem fine integration": 15}
 SHAPES = {"tri": "triangles", "quad": "quadrilaterals"}
 ORDERS = ("linear", "quadratic")
 STYLE = """set terminal pngcairo size 900,620 font 'Arial,13'
@@ -84,7 +84,7 @@ for shape, label in SHAPES.items():
             ("peakMemoryMB", "memory", "Peak memory (MB)", "Peak memory", "Whole process: includes Node.js, Python or Elmer itself" if HAS_ELMER else "Whole process: includes Node.js itself"),
         ):
             lines = []
-            for code in ("FEAScript sparse LU", "FEAScript frontal", "Elmer UMFPACK", "scikit-fem SuperLU"):
+            for code in ("FEAScript sparse LU", "FEAScript frontal", "FEAScript PCG", "Elmer UMFPACK", "scikit-fem SuperLU"):
                 pts = [(n, max(v, 0.005)) for n, v in series(code, shape, order, key)]
                 if pts:
                     d = write(f"{stem}_{shape}_{order}_{tag(code)}.dat", pts)
@@ -92,7 +92,7 @@ for shape, label in SHAPES.items():
             plot(f"{stem}_{shape}_{order}", f"{title}, {order} {label}", ylabel, lines, f"set label '{note}' at graph 0.98,0.05 right tc rgb '#777777'" if note else "")
 
 # 3. Results table
-cols = ["case", "nodes", "code", "solve", "linsolve", "process", "warmWall", "peakMemoryMB", "rmsErr", "maxErr", "maxDiffVsFEAScript", "nruns"]
+cols = ["case", "nodes", "code", "solve", "linsolve", "process", "warmWall", "peakMemoryMB", "rmsErr", "maxErr", "maxDiffVsFEAScript"] + (["iterations"] if any(r.get("iterations") for r in R) else []) + ["nruns"]
 fmt = lambda v: "" if v is None else (f"{v:.3g}" if isinstance(v, float) else str(v))
 md = "| " + " | ".join(cols) + " |\n|" + "---|" * len(cols) + "\n"
 for r in ALL:
@@ -128,6 +128,8 @@ for r in R:
     if r["code"] == "scikit-fem fine integration" and r["shape"] == "quad":
         base = next(x for x in R if x["code"] == "FEAScript sparse LU" and x["case"] == r["case"])
         gains.append(100 * (base["rmsErr"] / r["rmsErr"] - 1))
+pcg = [r for r in R if r["code"] == "FEAScript PCG"]
+PCG_NOTE = (f" The `pcg` solver with the IC(0) preconditioner (residual tolerance 1e-8) agrees with `lusolve` to within {max(worst('FEAScript PCG', s) for s in SHAPES):.1e}, in {min(r['iterations'] for r in pcg)} to {max(r['iterations'] for r in pcg)} iterations." if pcg else "")
 failed = [r for r in ALL if "failed" in r]
 rows = [("FEAScript version", meta["feascriptVersion"]),
         ("FEAScript commit", meta["feascriptCommit"] + (" (with uncommitted changes)" if meta.get("feascriptUncommittedChanges") else "")),
@@ -144,7 +146,7 @@ md = f"""# Results for FEAScript {VERSION} on {meta['cpu']}
 """ + "".join(f"| {k} | {v} |\n" for k, v in rows) + f"""
 All the numbers are in [results_table.md](results_table.md) and [results.json](results.json).
 
-On every mesh it solved, with triangles and quadrilaterals, FEAScript's nodal temperatures match scikit-fem's to within {matched:.1e} when scikit-fem uses the same Gauss rules, and Elmer's (UMFPACK) to within {elmer:.1e}. The `frontal` and `lusolve` solvers agree to within {direct:.1e}.
+On every mesh it solved, with triangles and quadrilaterals, FEAScript's nodal temperatures match scikit-fem's to within {matched:.1e} when scikit-fem uses the same Gauss rules, and Elmer's (UMFPACK) to within {elmer:.1e}. The `frontal` and `lusolve` solvers agree to within {direct:.1e}.{PCG_NOTE}
 
 On distorted quadrilaterals these Gauss rules are not exact. With a much finer rule, scikit-fem's RMS error is lower than FEAScript's by {min(gains):.1f}% to {max(gains):.1f}%. On triangles the rules are exact, so the finer rule changes nothing.
 """ + ("\nRuns that could not be measured:\n" + "".join(f"\n- **{r['code']}, {r['case']}:** {r['failed']}" for r in failed) + "\n" if failed else "") + browser_report.no_repeat(ALL) + SECTIONS

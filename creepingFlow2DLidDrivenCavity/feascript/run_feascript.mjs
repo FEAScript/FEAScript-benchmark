@@ -34,9 +34,15 @@ const warmRepeats = Number(process.argv[4] ?? 0);
 // Silence library logging, but capture its internal console.time() splits
 const timers = {};
 const starts = {};
-console.log = console.info = console.warn = () => {};
+console.log = (message) => {
+  const solved = typeof message === "string" && message.length < 200 && / system solved in ([\d.]+) ms/.exec(message);
+  if (solved) timers.systemSolving = Number(solved[1]) / 1000;
+};
+console.info = console.warn = () => {};
 console.time = (label) => (starts[label] = performance.now());
 console.timeEnd = (label) => (timers[label] = (performance.now() - starts[label]) / 1000);
+// From 0.5.0 the time of the linear solver is a line of the debug log ("<method>: system solved in ... ms") instead
+if (major > 0 || minor >= 5) lib.logSystem("debug");
 
 function runOnce() {
   const model = makeModel(lib, { n });

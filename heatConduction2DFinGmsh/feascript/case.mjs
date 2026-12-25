@@ -11,7 +11,9 @@
 export async function makeModel({ FEAScriptModel, importGmshMesh }, { mesh, method }, readMesh) {
   const content = await readMesh(mesh);
   const model = new FEAScriptModel();
-  model.setModelConfig("heatConductionScript");
+  // PCG came with 0.5.0. Its preconditioner is named, so the runs stay comparable if the default changes
+  if (method === "pcg") model.setModelConfig("heatConductionScript", { solver: { method, preconditioner: "ic0" } });
+  else model.setModelConfig("heatConductionScript");
   const parsedMesh = await importGmshMesh({ text: async () => content });
   // From 0.4.0 a mesh is set with setMesh and its boundaries are keyed by the names of the physical curves;
   // before, by their tag minus one (bottom 1, left 2, top 3, right 4)
@@ -22,7 +24,7 @@ export async function makeModel({ FEAScriptModel, importGmshMesh }, { mesh, meth
   model.addBoundaryCondition(named ? "left" : "1", ["symmetry"]);
   model.addBoundaryCondition(named ? "top" : "2", ["convection", 1, 20]);
   model.addBoundaryCondition(named ? "right" : "3", ["constantTemperature", 200]);
-  model.setSolverMethod(method);
+  if (method !== "pcg") model.setSolverMethod(method);
   return model;
 }
 

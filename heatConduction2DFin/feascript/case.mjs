@@ -11,7 +11,9 @@
 // release: "constantTemp" before 0.3.0
 export function makeModel({ FEAScriptModel }, { nx, ny, order, method, constantTemperature = "constantTemperature" }) {
   const model = new FEAScriptModel();
-  model.setModelConfig("heatConductionScript");
+  // PCG came with 0.5.0. Its preconditioner is named, so the runs stay comparable if the default changes
+  if (method === "pcg") model.setModelConfig("heatConductionScript", { solver: { method, preconditioner: "ic0" } });
+  else model.setModelConfig("heatConductionScript");
   // From 0.4.0 the domain is set with setGeometry and the boundaries are keyed by name; before, by numbers
   const named = typeof model.setGeometry === "function";
   if (named) {
@@ -24,7 +26,7 @@ export function makeModel({ FEAScriptModel }, { nx, ny, order, method, constantT
   model.addBoundaryCondition(named ? "left" : "1", ["symmetry"]);
   model.addBoundaryCondition(named ? "top" : "2", ["convection", 1, 20]);
   model.addBoundaryCondition(named ? "right" : "3", [constantTemperature, 200]);
-  model.setSolverMethod(method);
+  if (method !== "pcg") model.setSolverMethod(method);
   return model;
 }
 

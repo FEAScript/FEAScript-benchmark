@@ -29,6 +29,8 @@ ELMER_MESHES = os.path.join(HERE, "elmer", "meshes")  # the same meshes, convert
 CORE = os.path.abspath(os.environ.get("FEASCRIPT_CORE") or os.path.join(HERE, "..", "..", "FEAScript-core"))
 # Each FEAScript version gets its own results folders (override with FEASCRIPT_VERSION)
 VERSION = os.environ.get("FEASCRIPT_VERSION") or json.load(open(os.path.join(CORE, "package.json")))["version"]
+# PCG came with FEAScript 0.5.0; older releases run without it
+HAS_PCG = [int(n) for n in json.load(open(os.path.join(CORE, "package.json")))["version"].split(".")[:2]] >= [0, 5]
 CPU = subprocess.run(["bash", "-c", "lscpu | sed -n 's/^Model name: *//p'"], capture_output=True, text=True).stdout.strip()
 # Each machine and FEAScript version gets its own folders: the report of the run in reports/<machine>/<version>/
 MACHINE = os.environ.get("FEASCRIPT_MACHINE") or re.sub(r"[^a-z0-9]+", "-", re.sub(r"\((r|tm)\)|\d+-core processor", "", CPU.lower())).strip("-")
@@ -56,7 +58,7 @@ FEA_TIMEOUT = int(os.environ.get("FEA_TIMEOUT", 600))  # seconds per FEAScript p
 REPS = int(os.environ.get("REPS", 5))
 WARM = int(os.environ.get("WARM", 3))
 ONLY = os.environ.get("ONLY")  # e.g. "tri-linear-h0.2" for quick tests
-FEA_CFGS = {"FEAScript frontal": "frontal", "FEAScript sparse LU": "lusolve"}
+FEA_CFGS = {"FEAScript frontal": "frontal", "FEAScript sparse LU": "lusolve", "FEAScript PCG": "pcg"}
 SKFEM_CFGS = {"scikit-fem SuperLU": "matched", "scikit-fem fine integration": "fine"}
 ELMER = "Elmer UMFPACK"
 
@@ -312,6 +314,8 @@ def run_codes():
         msh, elmer_mesh = make_meshes(shape, order, h, name)
         fields = {}
         for cfg, method in FEA_CFGS.items():
+            if method == "pcg" and not HAS_PCG:
+                continue
             csv = os.path.join(FEA_OUT, f"{method}_{name}.csv")
             try:
                 first = run_fea(msh, method, csv)
@@ -333,6 +337,7 @@ def run_codes():
             fields[cfg] = read_csv(csv)
             rec = record(name, shape, order, h, cfg, runs, fields[cfg], first["nodes"])
             rec["warmWall"] = statistics.median(first["warm"]) if first.get("warm") else None
+            rec["iterations"] = first.get("iterations")
             results.append(rec)
         for cfg, integration in SKFEM_CFGS.items():
             csv = os.path.join(SKFEM_OUT, f"{integration}_{name}.csv")
@@ -357,7 +362,7 @@ def browser_cases():
     for shape, sizes, label in (("tri", (0.1, 0.05, 0.025), "triangles"), ("quad", (0.2, 0.1, 0.05), "quadrilaterals")):
         for h in sizes:
             name = f"{shape}-quadratic-h{h}"
-            for code, method in (("FEAScript frontal", "frontal"), ("FEAScript sparse LU", "lusolve")):
+            for code, method in (("FEAScript frontal", "frontal"), ("FEAScript sparse LU", "lusolve"), ("FEAScript PCG", "pcg")):
                 csv = os.path.join(FEA_OUT, f"{method}_{name}.csv")
                 if (ONLY and name not in ONLY.split(",")) or not os.path.exists(csv):
                     continue

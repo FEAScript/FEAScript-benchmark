@@ -27,6 +27,8 @@ MESHES = os.path.join(HERE, "elmer", "meshes")  # shared ElmerGrid meshes
 CORE = os.path.abspath(os.environ.get("FEASCRIPT_CORE") or os.path.join(HERE, "..", "..", "FEAScript-core"))
 # Each FEAScript version gets its own results folders (override with FEASCRIPT_VERSION)
 VERSION = os.environ.get("FEASCRIPT_VERSION") or json.load(open(os.path.join(CORE, "package.json")))["version"]
+# PCG came with FEAScript 0.5.0; older releases run without it
+HAS_PCG = [int(n) for n in json.load(open(os.path.join(CORE, "package.json")))["version"].split(".")[:2]] >= [0, 5]
 CPU = subprocess.run(["bash", "-c", "lscpu | sed -n 's/^Model name: *//p'"], capture_output=True, text=True).stdout.strip()
 # Each machine and FEAScript version gets its own folders: the report of the run in reports/<machine>/<version>/
 MACHINE = os.environ.get("FEASCRIPT_MACHINE") or re.sub(r"[^a-z0-9]+", "-", re.sub(r"\((r|tm)\)|\d+-core processor", "", CPU.lower())).strip("-")
@@ -73,7 +75,7 @@ ELMER_CFGS = {
     "Elmer UMFPACK": ("umfpack", 1, 1),
     "Elmer MUMPS": ("mumps", 1, 1),
 }
-FEA_CFGS = {"FEAScript frontal": "frontal", "FEAScript sparse LU": "lusolve", "FEAScript Jacobi": "jacobi"}
+FEA_CFGS = {"FEAScript frontal": "frontal", "FEAScript sparse LU": "lusolve", "FEAScript Jacobi": "jacobi", "FEAScript PCG": "pcg"}
 SKFEM = "scikit-fem SuperLU"
 
 
@@ -367,6 +369,8 @@ def run_codes():
         print(f"== {name}", flush=True)
         fields = {}
         for cfg, method in FEA_CFGS.items():
+            if method == "pcg" and not HAS_PCG:
+                continue
             csv = os.path.join(FEA_OUT, f"{method}_{name}.csv")
             try:
                 first = run_fea(order, nx, ny, method, csv)
@@ -393,6 +397,7 @@ def run_codes():
                    "peakMemoryMB": statistics.median(r["peakMemory"] for r in runs if r["process"] is not None),
                    "linsolve": statistics.median(r["coldSystem"] or 0 for r in runs),
                    "warmWall": statistics.median(first["warm"]) if first["warm"] else None,
+                   "iterations": first.get("iterations"),
                    "nruns": len(runs), **errors(first["field"])}
             results.append(rec); print(json.dumps(rec), flush=True)
         csv = os.path.join(SKFEM_OUT, f"{name}.csv")
@@ -435,7 +440,7 @@ def browser_cases():
     """The linear meshes in the browsers, against the nodal results of the Node.js run."""
     for nx in (20, 80, 160, 320):
         name = f"linear-{nx}x{nx // 2}"
-        for code, method in (("FEAScript frontal", "frontal"), ("FEAScript sparse LU", "lusolve")):
+        for code, method in (("FEAScript frontal", "frontal"), ("FEAScript sparse LU", "lusolve"), ("FEAScript PCG", "pcg")):
             csv = os.path.join(FEA_OUT, f"{method}_{name}.csv")
             if (ONLY and name not in ONLY.split(",")) or not os.path.exists(csv):
                 continue

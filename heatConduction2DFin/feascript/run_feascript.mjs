@@ -41,12 +41,16 @@ const warmRepeats = Number(process.argv[7] ?? 0);
 const timers = {};
 const starts = {};
 const errors = [];
-console.log = (message, ...rest) => {
+console.log = (message) => {
+  const solved = typeof message === "string" && message.length < 200 && / system solved in ([\d.]+) ms/.exec(message);
+  if (solved) timers.systemSolving = Number(solved[1]) / 1000;
   if (typeof message === "string" && message.includes("[ERROR]")) errors.push(message.replace(/^%c/, ""));
 };
 console.info = console.warn = () => {};
 console.time = (label) => (starts[label] = performance.now());
 console.timeEnd = (label) => (timers[label] = (performance.now() - starts[label]) / 1000);
+// From 0.5.0 the time of the linear solver is a line of the debug log ("<method>: system solved in ... ms") instead
+if (major > 0 || minor >= 5) lib.logSystem("debug");
 
 function runOnce() {
   const model = makeModel(lib, { nx, ny, order, method, constantTemperature });
@@ -68,5 +72,5 @@ if (outCsv && outCsv !== "-") {
   writeFileSync(outCsv, s);
 }
 process.stdout.write(
-  JSON.stringify({ nodes: cold.result.solutionVector.length, coldWall: cold.wall, coldSystem: cold.system, coldTotal: cold.total, warm, errors }) + "\n",
+  JSON.stringify({ nodes: cold.result.solutionVector.length, coldWall: cold.wall, coldSystem: cold.system, coldTotal: cold.total, iterations: cold.result.info?.iterations ?? null, warm, errors }) + "\n",
 );
