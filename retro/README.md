@@ -16,5 +16,6 @@
 |---|---|---|
 | [linux/](linux/) | The benchmarks of this repository in Node.js and a current Firefox | `intel-pentium-4-1900`: antiX 26 (386-full), Linux 5.10.240-antix.1-486-smp, 32-bit |
 | [flashback/](flashback/) | FEAScript Flashback: one page for Internet Explorer 6 and Firefox 2 | `intel-pentium-4-1900`: Windows 98, not run yet |
+| [fortran/](fortran/) | FEAScript against two Fortran programs, with a full matrix and with a frontal solver | `amd-ryzen-5-9600x` only: not run on a retro PC yet |
 
-Results are kept by machine and FEAScript version, in `reports/<machine>/<FEAScript version>/`: in each benchmark for `linux/`, and in `flashback/reports/` for `flashback/`.
+Results are kept by machine and FEAScript version, in `reports/<machine>/<FEAScript version>/`: in each benchmark for `linux/`, and in `flashback/reports/` and `fortran/reports/` for the other two.
