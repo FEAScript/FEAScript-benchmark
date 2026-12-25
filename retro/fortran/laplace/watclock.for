@@ -1,9 +1,9 @@
-C     ================================================================
+C     ════════════════════════════════════════════════════════════════
 C     FEAScript Benchmark
 C     Finite Element Simulation in JavaScript
 C     https://github.com/FEAScript/FEAScript-benchmark
-C     MIT License (c) 2026-2027 FEAScript
-C     ================================================================
+C     MIT License © 2026–2027 FEAScript
+C     ════════════════════════════════════════════════════════════════
 C     SYSTEM_CLOCK for Open Watcom Fortran 77, which does not have it.
 C     Counts hundredths of a second since midnight. On DOS the time
 C     moves in steps of about 0.055 s.

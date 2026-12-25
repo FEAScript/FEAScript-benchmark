@@ -1,9 +1,9 @@
-C     ================================================================
+C     ════════════════════════════════════════════════════════════════
 C     FEAScript Benchmark
 C     Finite Element Simulation in JavaScript
 C     https://github.com/FEAScript/FEAScript-benchmark
-C     MIT License (c) 2026-2027 FEAScript
-C     ================================================================
+C     MIT License © 2026–2027 FEAScript
+C     ════════════════════════════════════════════════════════════════
       PROGRAM FRONTL
 C     Benchmark: Laplace's equation on the unit square, solved with
 C     biquadratic finite elements and a frontal solver, in double
