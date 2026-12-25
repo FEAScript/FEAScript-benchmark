@@ -8,7 +8,7 @@
 
 | Machine | Year | CPU | Memory | Board |
 |---|---|---|---|---|
-| `intel-pentium-4-1900` (maeon) | 2001 | Intel Pentium 4 1.9 GHz (Willamette), one core, 256 KB L2 cache, SSE2 | 1 GB PC133 SDRAM, about 560 MB/s measured with STREAM | DFI NB32-SC, Intel 845 chipset |
+| `intel-pentium-4-1900` (maeon) | 2001 | Intel Pentium 4 1.9 GHz (Willamette), one core, 256 KB L2 cache, SSE2 | 1 GB PC133 SDRAM, about 620 MB/s measured with STREAM (Triad) | DFI NB32-SC, Intel 845 chipset |
 
 ## Experiments
 
